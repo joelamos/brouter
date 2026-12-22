@@ -76,7 +76,7 @@ The same check on 20,605 made-up combinations finds no difference ([result](resu
 
 Both versions always find a route for the same trips. Eight pairs have no route in either.
 
-**Cheaper routes.** All of them use a newly marked section, except two Utah routes with `trekking` (trips 277 and 491). Their new line has no new tags, and upstream offers it at the same cost. BRouter's search doesn't always find the cheapest line when climbing costs are on, and here it found another one. `check_search.py` shows this by blocking a point of the old line on the upstream segments ([result](results/search.txt)).
+**Cheaper routes.** Where the line stays the same, only new route tags can make it cheaper. Where the line changes, a geometry check looks for a section on a member way of a list relation. It finds one in all but two routes, both in Utah with `trekking` (trips 277 and 491). Upstream offers their new line at the same cost. BRouter's search doesn't always find the cheapest line when climbing costs are on, and here it found another one. `check_search.py` shows this by blocking a point of the old line on the upstream segments ([result](results/search.txt)).
 
 **Costlier routes.** In all nine, the start or the end of the trip moved to another way. BRouter lets a route use a closed way (`access=private` or `no`) at a high cost if a signed route runs along it. The sections concerned are closed parts of two Utah trails that only now count as signed. A trip that starts or ends next to one can snap to it. Separate relations have the same effect today.
 
@@ -98,7 +98,7 @@ Upstream and the change took turns on the same runner, in alternating order. Ger
 
 - **Build time and memory:** no measurable difference. In the nine pairs, the build with the change took between 2.1% less and 3.4% more time.
 - **The changed method:** `RelationMerger.init`, timed alone 90 times per version on each runner, takes 0.24 to 0.26 s longer (4.3 → 4.5 s on runner 1). That is about 0.04% of the build. In the states it's 2 to 3 ms.
-- **Routing time:** no measurable difference in Germany. Each runner timed 150 `trekking` and 149 `hiking-mountain` routes seven times, and checked every answer. In Utah, 76 `hiking-mountain` routes took 2.7% longer. That's noise between server processes: in five rounds with new processes on a Mac, two servers with the same upstream segments differed by −0.7% to +2.6%, and the one with the change by −0.4% to +0.9% ([result](results/noise.txt)).
+- **Routing time:** no measurable difference in Germany. Each runner timed 150 `trekking` and 149 `hiking-mountain` routes seven times, and checked every answer. In Utah, 76 `hiking-mountain` routes took 2.7% longer. I can't tell that apart from variation between server processes. In a follow-up on a Mac with other trips, two servers with the same upstream segments differed by −0.7% to +2.6% in five rounds, and the one with the change by −0.4% to +0.9% ([result](results/noise.txt)). A sixth round was cut off by a time limit.
 - **Size:** New Hampshire grows by 206 bytes of 11.9 MB, Utah by 4,156 bytes of 27.9 MB.
 
 ## <a name="tests"></a>Tests
