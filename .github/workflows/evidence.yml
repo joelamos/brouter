@@ -1,4 +1,4 @@
-name: Evidence
+name: Evidence for multi-value routes
 on:
   push:
     branches: [multi-value-routes-evidence]
