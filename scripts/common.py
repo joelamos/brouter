@@ -1,0 +1,63 @@
+"""Start a BRouter server for each segment folder and send requests to it."""
+import json
+import os
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+JAVA = os.path.join(os.environ["JAVA_HOME"], "bin", "java") if os.environ.get("JAVA_HOME") else "java"
+# JVM options from misc/scripts/standalone/server.sh
+OPTS = "-Xmx128M -Xms128M -Xmn8M -DmaxRunningTime=300 -DuseRFCMimeType=false -DusePOSTRequests=false".split()
+
+
+class Server:
+    def __init__(self, jar, segments, profiles, port):
+        self.url = f"http://127.0.0.1:{port}/brouter"
+        self.process = subprocess.Popen(
+            [JAVA, *OPTS, "-cp", jar, "btools.server.RouteServer", segments, profiles, "customprofiles", str(port), "1", "127.0.0.1"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=2).read()
+                return
+            except urllib.error.HTTPError:
+                return
+            except OSError:
+                time.sleep(0.1)
+        raise RuntimeError("server did not start")
+
+    def get(self, points, profile):
+        lonlats = "|".join(f"{lon:.6f},{lat:.6f}" for lon, lat in points)
+        url = f"{self.url}?lonlats={lonlats}&profile={profile}&alternativeidx=0&format=geojson"
+        started = time.perf_counter()
+        try:
+            body = urllib.request.urlopen(url, timeout=300).read()
+        except urllib.error.HTTPError as e:
+            body = e.read()
+        return body, (time.perf_counter() - started) * 1000
+
+    def route(self, points, profile):
+        """The route as a dict, or None if BRouter found none."""
+        body, _ = self.get(points, profile)
+        try:
+            feature = json.loads(body)["features"][0]
+        except ValueError:
+            return None
+        p = feature["properties"]
+        head, *rows = p["messages"]
+        tags, dist = head.index("WayTags"), head.index("Distance")
+        return {
+            "length": int(p["track-length"]), "cost": int(p["cost"]),
+            "coordinates": [tuple(c[:2]) for c in feature["geometry"]["coordinates"]],
+            "ways": [(int(r[dist]), r[tags]) for r in rows],
+        }
+
+    def stop(self):
+        self.process.terminate()
+        self.process.wait()
+
+
+def on_route(route, *names):
+    """Metres of a route on ways that have one of the given route tags."""
+    return sum(d for d, tags in route["ways"] if any(f"{n}=yes" in tags.split() for n in names))

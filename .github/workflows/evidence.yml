@@ -1,0 +1,129 @@
+name: Evidence
+on:
+  push:
+    branches: [multi-value-routes-evidence]
+    paths: [.github/workflows/evidence.yml, "scripts/**"]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: evidence
+  cancel-in-progress: true
+env:
+  UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
+  PATCHED: 65205862de0688c368814a61d1665b8e4af729e8
+  DATA: data-261221-v1
+
+jobs:
+  # The project's own CI build (all modules with the Android app, all test suites,
+  # checkstyle, PMD, Android lint) for both commits, and the new tests on upstream code.
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [upstream, patched, new-tests-on-upstream]
+    steps:
+      - name: Check out
+        run: |
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && cd src
+          git checkout -q ${{ matrix.side == 'patched' && '$PATCHED' || '$UPSTREAM' }}
+          touch local.properties
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Build with all tests
+        if: matrix.side != 'new-tests-on-upstream'
+        run: |
+          cd src && ./gradlew --no-daemon build fatJar 2>&1 | tee ../build.log
+      - name: New tests must fail on upstream
+        if: matrix.side == 'new-tests-on-upstream'
+        run: |
+          cd src && git checkout -q $PATCHED -- brouter-map-creator/src/test
+          ! ./gradlew --no-daemon :brouter-map-creator:test --tests '*RelationMergerTest*' 2>&1 | tee ../build.log
+          grep -q '4 tests completed, 3 failed' ../build.log
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p out/junit && cp build.log out/
+          (cd src && find . -path '*/test-results/*' -name '*.xml' -exec cp --parents {} ../out/junit \;)
+          python3 - <<'P'
+          import glob, re
+          n = [0, 0, 0]
+          for f in glob.glob("out/junit/**/*.xml", recursive=True):
+              m = re.search(r'tests="(\d+)" skipped="(\d+)" failures="(\d+)" errors="(\d+)"', open(f).read())
+              n = [n[0] + int(m[1]), n[1] + int(m[2]), n[2] + int(m[3]) + int(m[4])]
+          print("tests {} skipped {} failed {}".format(*n), file=open("out/summary.txt", "w"))
+          P
+          cat out/summary.txt
+          if [ ${{ matrix.side }} != new-tests-on-upstream ]; then
+            mkdir jar && cp src/brouter-server/build/libs/brouter-*-all.jar jar/${{ matrix.side }}.jar
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "tests-${{ matrix.side }}", path: out }
+      - uses: actions/upload-artifact@v4
+        if: matrix.side != 'new-tests-on-upstream'
+        with: { name: "jar-${{ matrix.side }}", path: jar }
+
+  data:
+    needs: tests
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with: { path: data, key: data-261221-v1, lookup-only: true }
+      - uses: actions/checkout@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with: { name: jar-upstream }
+      - name: Fetch extracts and elevation
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: PATH=$JAVA_HOME_17_ARM64/bin:$PATH ev/scripts/fetch_data.sh upstream.jar data
+
+  # New Hampshire and Utah: example trails, equivalence with separate relations, routes.
+  states:
+    needs: data
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [new-hampshire, utah]
+    steps: &setup
+      - uses: actions/checkout@v4
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "jar-*", merge-multiple: true }
+      - uses: actions/cache/restore@v4
+        with: { path: data, key: data-261221-v1, fail-on-cache-miss: true }
+      - name: Set up
+        run: |
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && git -C src checkout -q $UPSTREAM
+          git -C src diff --stat $UPSTREAM $PATCHED
+          python3 -m venv venv && venv/bin/pip -q install osmium==4.4.0
+          command -v /usr/bin/time || sudo apt-get install -y time
+          echo "$JAVA_HOME_17_ARM64/bin" >> "$GITHUB_PATH"
+          mkdir -p classes results
+          $JAVA_HOME_17_ARM64/bin/javac -cp upstream.jar -d classes ev/scripts/*.java
+          (nproc; free -m; df -h .; lscpu | grep -i 'model name'; $JAVA_HOME_17_ARM64/bin/java -version; sha256sum *.jar) 2>&1 | tee results/machine.txt
+      - name: Run
+        env:
+          AREA: ${{ matrix.area }}
+          RUNNER_NUMBER: ${{ matrix.runner || 1 }}
+        run: ev/scripts/run_area.sh $AREA $RUNNER_NUMBER
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "results-${{ matrix.area }}-${{ matrix.runner || 1 }}", path: results }
+
+  # All of Germany, on three runners. The first one also does the comparisons.
+  germany:
+    needs: data
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [germany]
+        runner: [1, 2, 3]
+    steps: *setup
