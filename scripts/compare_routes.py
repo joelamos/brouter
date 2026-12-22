@@ -20,6 +20,7 @@ NAMES = {
     "trekking": [f"route_bicycle_{n}" for n in ("icn", "ncn", "rcn", "lcn")],
     "hiking-mountain": [f"route_hiking_{n}" for n in ("iwn", "nwn", "rwn", "lwn", "")] + [f"route_foot_{n}" for n in ("nwn", "rwn", "lwn", "")],
 }
+CLOSED = {f"{k}={v}" for k in ("access", "vehicle", "bicycle", "foot") for v in ("no", "private", "use_sidepath", "dismount")} | {"motorroad=yes"}
 
 
 def km(a, b):
@@ -41,6 +42,11 @@ def stretches(relation, ways):
         ends = list(dict.fromkeys(ends))
         result.append(max(((a, b) for a in ends for b in ends), key=lambda e: km(*e)))
     return [s for s in result if km(*s) >= 0.5]
+
+
+def closed(tags):
+    """Whether a section is closed to the public, or to walking or cycling."""
+    return any(t in CLOSED for t in tags.split())
 
 
 def micro(point):
@@ -79,7 +85,7 @@ def main():
                         points = [micro(c) for c in r["coordinates"]]
                         row[label] = {"length": r["length"], "cost": r["cost"], "on_route": on_route(r, *NAMES[profile]),
                                       "uses_list_relation": any(frozenset(leg) in legs for leg in zip(points, points[1:]))}
-                        if kind == "trail" and old != new:  # keep the line and the tags of each section
+                        if old != new and (kind == "trail" or new["cost"] > old["cost"]):  # keep the line and the tags of each section
                             row[label].update(coordinates=r["coordinates"], ways=r["ways"])
                 rows.append(row)
     finally:
@@ -91,6 +97,9 @@ def main():
     done = [r for r in rows if all(r["found"])]
     print("changed although the patched route uses no member way of a list relation:",
           sum(not r["same"] and not r["patched"]["uses_list_relation"] for r in done))
+    up = [r for r in done if r["patched"]["cost"] > r["upstream"]["cost"]]
+    print("cost went up:", len(up), "| without a closed section on a signed route in the patched route:",
+          sum(not any(closed(t) and "route_" in t for _, t in r["patched"]["ways"]) for r in up))
     for kind in ("trail", "near trail", "ordinary"):
         for profile in PROFILES:
             sel = [r for r in done if r["kind"] == kind and r["profile"] == profile]
