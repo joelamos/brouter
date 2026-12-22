@@ -2,10 +2,11 @@
 """Copy an extract, replacing each route relation that has a semicolon list in route
 or network with one relation per route type, as a mapper would split it by hand.
 
-The networks follow the OSM wiki (Key:network): ?cn is for cycling, ?wn for walking, ?hn
-for riding, ?pn for paddling, each with i, n, r or l for the scope. A network goes only to
-the route types it is for. If the list has no such route type, or the network has another
-form, nobody can say whose it is, so every copy keeps it, like the original did.
+The networks follow the OSM wiki pages of the route types: ?cn is for cycling, ?wn for
+walking, ?hn for riding, ?pn for paddling, each with i, n, r or l for the scope. BRouter's
+lookups also have the cycling networks mtb and radweit. A network goes only to the route
+types it is for. If the list has no such route type, or the network has another form,
+nobody can say whose it is, so every copy keeps it, like the original did.
 Example: hiking;mtb + lwn becomes hiking + lwn and mtb without a network.
 The copies have made-up ids. Only for local tests: never upload the result.
 
@@ -28,7 +29,8 @@ def separate(route, network):
         own = []
         for n in networks:
             m = re.fullmatch(r"[inrl]([a-z])n", n)
-            users = [x for x in routes if m and LETTER.get(x) == m[1]]
+            letter = "c" if n in ("mtb", "radweit") else m and m[1]
+            users = [x for x in routes if letter and LETTER.get(x) == letter]
             if r in users or not users:
                 own.append(n)
         for n in own or [""]:

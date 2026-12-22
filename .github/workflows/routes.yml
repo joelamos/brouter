@@ -13,12 +13,14 @@ concurrency:
   cancel-in-progress: true
 env:
   UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
-  PATCHED: c3dde09570ceb7ae4a9a59ad65e7700bd565ebbb
+  PATCHED: 7bd35a257c5c20c34ef1cf59b2e459bd17e83ad5
 
 jobs:
   jars:
     runs-on: ubuntu-24.04-arm
     steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
       - name: Build both jars
         run: |
           export JAVA_HOME=$JAVA_HOME_17_ARM64
@@ -26,7 +28,7 @@ jobs:
           for side in upstream patched; do
             c=$UPSTREAM; [ $side = patched ] && c=$PATCHED
             git -C src checkout -q $c
-            (cd src && ./gradlew --no-daemon -q :brouter-server:clean :brouter-map-creator:clean :brouter-server:fatJar)
+            (cd src && ../ev/scripts/gradle_retry.sh -q :brouter-server:clean :brouter-map-creator:clean :brouter-server:fatJar)
             cp src/brouter-server/build/libs/brouter-*-all.jar jars/$side.jar
           done
           sha256sum jars/*

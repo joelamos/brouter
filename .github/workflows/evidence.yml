@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 env:
   UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
-  PATCHED: c3dde09570ceb7ae4a9a59ad65e7700bd565ebbb
+  PATCHED: 7bd35a257c5c20c34ef1cf59b2e459bd17e83ad5
 
 jobs:
   # The project's own CI build (all modules with the Android app, all test suites,
@@ -25,6 +25,8 @@ jobs:
       matrix:
         side: [upstream, patched, new-tests-on-upstream]
     steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
       - name: Check out
         run: |
           git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && cd src
@@ -34,12 +36,12 @@ jobs:
       - name: Build with all tests
         if: matrix.side != 'new-tests-on-upstream'
         run: |
-          cd src && ./gradlew --no-daemon build fatJar 2>&1 | tee ../build.log
+          cd src && ../ev/scripts/gradle_retry.sh build fatJar
       - name: New tests must fail on upstream
         if: matrix.side == 'new-tests-on-upstream'
         run: |
           cd src && git checkout -q $PATCHED -- brouter-map-creator/src/test
-          ! ./gradlew --no-daemon :brouter-map-creator:test --tests '*RelationMergerTest*' 2>&1 | tee ../build.log
+          ! ../ev/scripts/gradle_retry.sh :brouter-map-creator:test --tests '*RelationMergerTest*'
           grep -q '5 tests completed, 4 failed' ../build.log
       - name: Collect
         if: always()
@@ -96,6 +98,8 @@ jobs:
           git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && git -C src checkout -q $UPSTREAM
           mkdir -p classes results && $JAVA_HOME/bin/javac -cp upstream.jar -d classes ev/scripts/*.java
           python3 ev/scripts/check_planet_lists.py upstream.jar patched.jar src/misc/profiles2 classes ev/results/planet-lists.tsv | tee results/planet-lists.txt
+          python3 ev/scripts/synthetic_lists.py synthetic.tsv
+          python3 ev/scripts/check_planet_lists.py upstream.jar patched.jar src/misc/profiles2 classes synthetic.tsv | tee results/synthetic-lists.txt
       - uses: actions/upload-artifact@v4
         with: { name: planet-lists, path: results }
 

@@ -40,7 +40,9 @@ combos = [(int(n), route, network) for n, route, network in (line.rstrip("\n").s
 def merge(jar, lines):
     run = subprocess.run([JAVA, "-cp", os.pathsep.join((jar, classes)), "MergeTags", profiles], input="\n".join("\t".join(x) for x in lines) + "\n",
                          capture_output=True, text=True, check=True, encoding="utf-8")
-    return [set(line.split()) for line in run.stdout.split("\n")[:len(lines)]]
+    result = run.stdout.split("\n")[:-1]
+    assert len(result) == len(lines)
+    return [set(line.split()) for line in result]
 
 
 lists = [(route, network) for _, route, network in combos]
