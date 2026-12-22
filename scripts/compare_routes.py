@@ -79,6 +79,8 @@ def main():
                         points = [micro(c) for c in r["coordinates"]]
                         row[label] = {"length": r["length"], "cost": r["cost"], "on_route": on_route(r, *NAMES[profile]),
                                       "uses_list_relation": any(frozenset(leg) in legs for leg in zip(points, points[1:]))}
+                        if kind == "trail" and old != new:  # keep the line and the tags of each section
+                            row[label].update(coordinates=r["coordinates"], ways=r["ways"])
                 rows.append(row)
     finally:
         for s in servers:
