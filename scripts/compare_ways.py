@@ -51,6 +51,6 @@ for tag, n in added.most_common():
 print("patched differs from separate relations:", sum(unequal.values()), "ways")
 for key, n in unequal.most_common():
     print(" ", n, *key, f"e.g. way {example[key]}", sep=" | ")
-print("members that did not change, by route|network:", sum(unchanged.values()))
+print("memberships of ways that did not change, by route|network:", sum(unchanged.values()))
 for key, n in unchanged.most_common(60):
     print(" ", n, key, sep=" | ")

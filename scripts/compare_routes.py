@@ -10,6 +10,7 @@ Ordinary trips: 5 to 60 km between random road ends anywhere in the extract.
 With a shard number, only every <shards>-th trip is requested.
 """
 import json
+import math
 import random
 import sys
 
@@ -42,12 +43,28 @@ def micro(point):
     return tuple(round(c * 1e6) for c in point)
 
 
-def uses(line, members):
-    """Whether a route uses one of the member ways. BRouter simplifies lines, so two
-    neighbouring points of a route need not be neighbours on the way. A route can also
-    start or end between two points of a way, so there one shared point is enough."""
+def off(p, line):
+    """Distance in metres between a point and a line."""
+    x = math.cos(math.radians(p[1]))
+    best = math.inf
+    for a, b in zip(line, line[1:]):
+        (ax, ay), (bx, by) = (((q[0] - p[0]) * x * 111200, (q[1] - p[1]) * 111200) for q in (a, b))
+        d = (bx - ax) ** 2 + (by - ay) ** 2
+        t = 0 if d == 0 else min(1, max(0, -(ax * (bx - ax) + ay * (by - ay)) / d))
+        best = min(best, math.hypot(ax + t * (bx - ax), ay + t * (by - ay)))
+    return best
+
+
+def uses(line, members, ways):
+    """Whether a route has a section on a member way: two neighbouring points of the route
+    are on the same way. They need not be neighbours on the way, because BRouter simplifies
+    lines. The first and the last point can lie between two points of the way."""
     at = [members.get(micro(p), set()) for p in line]
-    return any(a & b for a, b in zip(at, at[1:])) or any(at[:2] + at[-2:])
+    if any(a & b for a, b in zip(at, at[1:])):
+        return True
+    ends = ((line[0], at[1]), (line[-1], at[-2])) if len(line) > 2 else ((line[0], ways), (line[-1], ways))
+    near = [{w for w in candidates if off(p, ways[w]) < 1} for p, candidates in ends]
+    return bool(near[0] or near[1]) if len(line) > 2 else bool(near[0] & near[1])
 
 
 def main():
@@ -78,12 +95,12 @@ def main():
         for number, (kind, rid, a, b) in list(enumerate(trips))[shard::shards]:
             for profile in NAMES:
                 old, new = (s.route([a, b], profile) for s in servers)
-                row = {"trip": number, "kind": kind, "relation": rid, "profile": profile, "from": a, "to": b, "found": [bool(old), bool(new)]}
-                if old and new:
+                row = {"trip": number, "kind": kind, "relation": rid, "profile": profile, "from": a, "to": b, "errors": [r.get("error") for r in (old, new)]}
+                if row["errors"] == [None, None]:
                     row.update(same=old == new, same_line=old["coordinates"] == new["coordinates"],
                                same_ends=all(old["coordinates"][i] == new["coordinates"][i] for i in (0, -1)))
                     for label, r in (("upstream", old), ("patched", new)):
-                        row[label] = {"length": r["length"], "cost": r["cost"], "on_route": on_route(r, *NAMES[profile]), "uses_member": uses(r["coordinates"], members)}
+                        row[label] = {"length": r["length"], "cost": r["cost"], "on_route": on_route(r, *NAMES[profile]), "uses_member": uses(r["coordinates"], members, ways)}
                     if new["cost"] > old["cost"]:
                         flat = [s.route([a, b], profile + "&profile:consider_elevation=0") for s in servers]
                         row["cost_without_elevation"] = [r["cost"] for r in flat]

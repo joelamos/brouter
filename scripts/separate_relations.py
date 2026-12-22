@@ -1,40 +1,43 @@
 #!/usr/bin/env python3
 """Copy an extract, replacing each route relation that has a semicolon list in route
-or network with one relation per mode, as a mapper would split it by hand.
+or network with one relation per route type, as a mapper would split it by hand.
 
-The rule is written from OSM tagging conventions, not from BRouter's code or lookups:
-icn/ncn/rcn/lcn are cycling networks, iwn/nwn/rwn/lwn walking networks, and other
-three-letter networks such as lhn belong to neither. Each copy keeps the networks of
-its own kind, or none. A network of no known kind stays on every copy. The copies
-have made-up ids. Only for local tests: never upload the result.
+The networks follow the OSM wiki (Key:network): ?cn is for cycling, ?wn for walking, ?hn
+for riding, ?pn for paddling, each with i, n, r or l for the scope. A network goes only to
+the route types it is for. If the list has no such route type, or the network has another
+form, nobody can say whose it is, so every copy keeps it, like the original did.
+Example: hiking;mtb + lwn becomes hiking + lwn and mtb without a network.
+The copies have made-up ids. Only for local tests: never upload the result.
 
 usage: separate_relations.py <in.osm.pbf> <out.osm.pbf>
 """
 import re
 import sys
-import osmium
 
-CYCLING, WALKING = {"bicycle", "mtb"}, {"foot", "hiking", "walking"}
+LETTER = {"bicycle": "c", "mtb": "c", "foot": "w", "hiking": "w", "walking": "w", "running": "w", "nordic_walking": "w", "horse": "h", "canoe": "p"}
 
 
 def tokens(value):
     return list(dict.fromkeys(t.strip() for t in value.split(";") if t.strip()))
 
 
-def kind(network):
-    m = re.fullmatch(r"[inrl]([a-z])n", network)
-    return m.group(1) if m else None
-
-
 def separate(route, network):
-    for mode in tokens(route):
-        own = "c" if mode in CYCLING else "w" if mode in WALKING else mode[0]
-        networks = [n for n in tokens(network) if kind(n) in (own, None)]
-        for n in networks or [None]:
-            yield mode, n
+    """The (route, network) pairs of the separate relations; network can be empty."""
+    routes, networks = tokens(route), tokens(network)
+    for r in routes:
+        own = []
+        for n in networks:
+            m = re.fullmatch(r"[inrl]([a-z])n", n)
+            users = [x for x in routes if m and LETTER.get(x) == m[1]]
+            if r in users or not users:
+                own.append(n)
+        for n in own or [""]:
+            yield r, n
 
 
 def main(src, dst):
+    import osmium
+
     next_id, replaced, written = 90_000_000_000, 0, 0
     with osmium.SimpleWriter(dst, overwrite=True) as out:
         for o in osmium.FileProcessor(src):
@@ -42,9 +45,9 @@ def main(src, dst):
                 route, network = o.tags["route"], o.tags.get("network", "")
                 if ";" in route + network:
                     replaced += 1
-                    for mode, n in separate(route, network):
+                    for r, n in separate(route, network):
                         tags = {t.k: t.v for t in o.tags if t.k not in ("route", "network")}
-                        tags["route"] = mode
+                        tags["route"] = r
                         if n:
                             tags["network"] = n
                         out.add_relation(osmium.osm.mutable.Relation(id=next_id, version=1, tags=tags, members=[(m.type, m.ref, m.role) for m in o.members]))

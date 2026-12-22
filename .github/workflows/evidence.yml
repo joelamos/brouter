@@ -13,8 +13,7 @@ concurrency:
   cancel-in-progress: true
 env:
   UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
-  PATCHED: 504ee1919bb31da15a16a211323e28816fab97a0
-  DATA: data-261221-v1
+  PATCHED: c3dde09570ceb7ae4a9a59ad65e7700bd565ebbb
 
 jobs:
   # The project's own CI build (all modules with the Android app, all test suites,
@@ -41,7 +40,7 @@ jobs:
         run: |
           cd src && git checkout -q $PATCHED -- brouter-map-creator/src/test
           ! ./gradlew --no-daemon :brouter-map-creator:test --tests '*RelationMergerTest*' 2>&1 | tee ../build.log
-          grep -q '4 tests completed, 3 failed' ../build.log
+          grep -q '5 tests completed, 4 failed' ../build.log
       - name: Collect
         if: always()
         run: |
@@ -83,15 +82,33 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: PATH=$JAVA_HOME_17_ARM64/bin:$PATH ev/scripts/fetch_data.sh upstream.jar data
 
-  # New Hampshire and Utah: builds, comparison with separate relations, routing time.
-  states:
+  # Every combination of route and network with a list that exists worldwide.
+  planet-lists:
+    needs: tests
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "jar-*", merge-multiple: true }
+      - run: |
+          export JAVA_HOME=$JAVA_HOME_17_ARM64
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && git -C src checkout -q $UPSTREAM
+          mkdir -p classes results && $JAVA_HOME/bin/javac -cp upstream.jar -d classes ev/scripts/*.java
+          python3 ev/scripts/check_planet_lists.py upstream.jar patched.jar src/misc/profiles2 classes ev/results/planet-lists.tsv | tee results/planet-lists.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: planet-lists, path: results }
+
+  # Way tags and segments against separate relations.
+  separate:
     needs: data
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        area: [new-hampshire, utah]
-    steps: &setup
+        area: [new-hampshire, utah, germany]
+    steps: &steps
       - uses: actions/checkout@v4
         with: { path: ev }
       - uses: actions/download-artifact@v4
@@ -111,20 +128,25 @@ jobs:
       - name: Run
         env:
           AREA: ${{ matrix.area }}
-          RUNNER_NUMBER: ${{ matrix.runner || 1 }}
-        run: ev/scripts/run_area.sh $AREA $RUNNER_NUMBER
+          RUNNER_NUMBER: ${{ matrix.runner }}
+        run: |
+          if [ -n "$RUNNER_NUMBER" ]; then ev/scripts/run_area.sh $AREA $RUNNER_NUMBER; else ev/scripts/compare_separate.sh $AREA; fi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "results-${{ matrix.area }}-${{ matrix.runner || 1 }}", path: results }
+        with: { name: "${{ matrix.runner && 'cost' || 'separate' }}-${{ matrix.area }}${{ matrix.runner && format('-{0}', matrix.runner) }}", path: results }
 
-  # All of Germany, on three runners. The first one also compares with separate relations.
-  germany:
+  # Build time, memory, size and routing time. Germany runs on three runners.
+  cost:
     needs: data
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        area: [germany]
-        runner: [1, 2, 3]
-    steps: *setup
+        include:
+          - { area: new-hampshire, runner: 1 }
+          - { area: utah, runner: 1 }
+          - { area: germany, runner: 1 }
+          - { area: germany, runner: 2 }
+          - { area: germany, runner: 3 }
+    steps: *steps

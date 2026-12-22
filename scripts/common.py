@@ -39,18 +39,19 @@ class Server:
         url = f"{self.url}?lonlats={lonlats}&profile={profile}&alternativeidx=0&format=geojson"
         started = time.perf_counter()
         try:
-            body = urllib.request.urlopen(url, timeout=300).read()
+            body = urllib.request.urlopen(url, timeout=600).read()
         except urllib.error.HTTPError as e:
+            if e.code != 400:  # 400 means that BRouter found no route
+                raise
             body = e.read()
         return body, (time.perf_counter() - started) * 1000
 
     def route(self, points, profile):
-        """The route as a dict, or None if BRouter found none."""
+        """The route as a dict. If BRouter found none, the dict only has its message."""
         body, _ = self.get(points, profile)
-        try:
-            feature = json.loads(body)["features"][0]
-        except ValueError:
-            return None
+        if not body.startswith(b"{"):
+            return {"error": body.decode().strip()}
+        feature = json.loads(body)["features"][0]
         p = feature["properties"]
         head, *rows = p["messages"]
         tags, dist = head.index("WayTags"), head.index("Distance")

@@ -1,0 +1,805 @@
+275	bus	Regionalbus Augsburg;Verkehrsverbund Großraum Ingolstadt
+229	bus	Regionalbus Ostbayern;Regensburger Verkehrsverbund
+184	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Kelheim
+140	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Rottal-Inn
+127	bus	Libero;TVBeo
+126	bus	Regionalbus Ostbayern;Verbundtarif DonauWald
+123	bus	NAH.SH;VRK
+108	bus	Chapas;REM
+102	bus	Nahverkehr Mainfranken;Verkehrsverbund Großraum Nürnberg
+92	hiking;mtb	lwn
+84	bus	Regionalverkehr Oberbayern;Münchner Verkehrs- und Tarifverbund
+76	bus	Regensburger Verkehrsverbund;Landkreislinien Schwandorf
+73	bus	Verkehrsverbund Rhein-Neckar;Karlsruher Verkehrsverbund
+65	hiking;mtb	lwn;lcn
+64	hiking;mtb	
+60	bus	Regio-Verkehrsverbund Freiburg;Waldshuter Tarifverbund
+60	bus	Rhein-Main-Verkehrsverbund;Rhein-Nahe Nahverkehrsverbund
+57	bus	Regensburger Verkehrsverbund;Verkehrsgemeinschaft Landkreis Cham
+55	bus	Münchner Verkehrs- und Tarifverbund;Dingolfinger Regionalbusnetz
+53	hiking;horse	
+50	bus	Ostallgäuer Verkehrsgemeinschaft;Mobilitätsgesellschaft für den Nahverkehr im Allgäu
+50	mtb;hiking	
+50	train	NRW-Tarif;VRR;WestfalenTarif
+49	bus	MHD Martin;Integrovaný dopravný systém Plus
+48	train	NRW-Tarif;VRR
+47	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land
+46	bus	Verkehrsgemeinschaft Altötting;Münchner Verkehrs- und Tarifverbund
+45	bus	Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach
+42	train	NRW-Tarif;WestfalenTarif
+40	bicycle;foot	
+40	bus	Verkehrsgemeinschaft des Landkreises Greiz;Verkehrsverbund Mittelthüringen
+40	train	DB Regio;Münchner Verkehrs- und Tarifverbund
+38	bus	九巴龍運 KMB & LW;城巴 Citybus
+36	bicycle;hiking	lcn
+36	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Rottal-Inn;Verkehrsgemeinschaft Altötting
+36	hiking;running	lwn
+34	bus	Libero;Moonliner
+34	mtb;hiking	lcn;lwn
+32	bus	Münchner VerkehrsVerbund;Verkehrsverbund Mittelschwaben
+29	bus	A-Welle;Passepartout
+29	bus	Regionalbus Ostbayern;Regensburger Verkehrsverbund;Verkehrsgemeinschaft Straubinger Land
+28	bus	CH-GR;Engadinmobil
+28	bus	Regionalverkehr Oberbayern;Salzburger Verkehrsverbund
+27	bus	A-Welle;ZVV
+26	bus	Ostallgäuer Verkehrsgemeinschaft;Verkehrsverbund Mittelschwaben
+26	bus	Stadtbus Pfaffenhofen;Verkehrsverbund Großraum Ingolstadt
+25	hiking;bicycle	lwn
+23	bus	A-Welle;TNW
+23	bus	Hamburger Verkehrsverbund;Nahverkehrsverbund Schleswig-Holstein
+23	bus	Münchner Verkehrs- und Tarifverbund;Regionalverkehr Oberbayern
+23	bus	Ostwind;ZVV
+23	bus	Regionalbus Ostbayern;Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Rottal-Inn
+23	bus	Regionalbus Ostbayern;Regensburger Verkehrsverbund;Verkehrsgemeinschaft Landkreis Cham
+22	bus	Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Straubinger Land
+22	bus	Verkehrsverbund Rhein-Neckar;Rhein-Main-Verkehrsverbund
+21	bus	VWG des ÖPNV Sömmerda;Verkehrsverbund Mittelthüringen
+21	bus	Verkehrsgemeinschaft des Landkreises Greiz;Verkehrsverbund Mittelsachsen
+21	running;foot	lwn
+20	bus	IOV;Verkehrsverbund Mittelthüringen
+20	bus	Regionalverkehr Oberbayern;Verkehrsgemeinschaft Altötting
+20	bus	VNN;VBN
+19	bus	Chapas; REM
+19	bus	Münchner Verkehrs- und Tarifverbund;Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land
+19	bus	VRM;VRS
+19	bus	saarVV;VRN
+19	foot;running	lwn
+18	bus	Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Pforzheim-Enzkreis
+17	bus	Regio Verkehrsverbund Lörrach;Tarifverbund Nordwestschweiz
+17	bus	Verkehrsverbund Vogtland;Verkehrsverbund Mittelsachsen
+17	foot;bicycle	
+17	train	Karlsruher Verkehrsverbund;Verkehrsverbund Rhein-Neckar
+16	bus	Aachener Verkehrsverbund;TECL
+16	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Verbundtarif DonauWald
+15	bus	Dingolfinger Regionalbusnetz;Regionalbus Ostbayern
+15	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Kelheim;Verkehrsverbund Großraum Ingolstadt
+15	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Dingolfinger Regionalbusnetz
+14	bus	CH-UR;Passepartout
+14	bus	Regensburger Verkehrsverbund;Verkehrsgemeinschaft Straubinger Land
+14	bus	Vagabond;Libero
+14	train	HVV;NAH.SH
+13	hiking;biking	
+13	hiking;riding	lwn
+13	piste;running	
+13	train	Mitteldeutscher Verkehrsverbund;Verkehrsverbund Mittelsachsen
+12	bus	Augsburger Verkehrs- und Tarifverbund;Regionalbus Augsburg;Verkehrsverbund Großraum Ingolstadt
+12	bus	Distribus;TNW
+12	bus	Frimobil;Mobilis
+12	bus	Rhein-Main-Verkehrsverbund;Rheingau-Taunus-Verkehrsgesellschaft
+12	train	AVV;NRW-Tarif
+12	train	Hamburger Verkehrsverbund;Nahverkehrsverbund Schleswig-Holstein
+12	train	RMV;VRM
+11	bus	Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Neckar-Alb-Donau
+11	bus	Chapas;RCM
+11	bus	RMV;VRM
+11	bus	Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Neckar-Alb-Donau
+11	bus	九巴 KMB;龍運 LWB
+11	hiking;bicycle;mtb	lwn
+11	hiking;horse;biking	
+11	train	DB InterCity;EuroCity;ÖBB
+10	bus	Augsburger Verkehrs- und Tarifverbund;Verkehrsverbund Großraum Ingolstadt
+10	bus	Karlsruher Verkehrsverbund;Tarifverbund Ortenau
+10	bus	Mobilis;CH-VS
+10	bus	TVSZ;TVZG
+10	bus	WestfalenTarif;VHP
+10	foot;bicycle;horse	lwn;lcn;lhn
+10	hiking;horse;bicycle	
+10	hiking;mtb;horse	lwn
+10	hiking;piste	lwn
+10	horse;carriage	rhn
+10	train	A-Welle;Libero
+10	train	Bayerische Regiobahn;DB Regio;Münchner Verkehrs- und Tarifverbund
+10	train	Regio-Verkehrsverbund Freiburg;Verkehrsverbund Schwarzwald-Baar
+10	train	TGV InOui;DB InterCityExpress
+10	train	Verkehrsverbund Rhein-Neckar;Rhein-Nahe Nahverkehrsverbund
+10	train	marego;VRB
+9	bicycle;foot	lcn
+9	bicycle;foot	lcn;lwn
+9	bus	Augsburger Verkehrs- und Tarifverbund;Landsberger Verkehrsgemeinschaft
+9	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Rottal-Inn;Dingolfinger Regionalbusnetz
+9	bus	VGV;VBN
+9	bus	VLN;VBN
+9	hiking;horse	lwn
+9	nordic_walking;hiking	lwn
+9	road	JP:prefectural:saga;JP:prefectural:fukuoka
+8	bus	CTB;KMB
+8	bus	Donau-Iller-Nahverkehrsgesellschaft; Verkehrsverbund Neckar-Alb-Donau
+8	bus	Hamburger Verkehrsverbund;NAH.SH
+8	bus	Libero;Onde Verte
+8	bus	RNN;VRT
+8	bus	Verkehrsverbund Warnow;Regiobus MV
+8	bus	morebus;Salisbury Reds
+8	bus	横浜市営バス;神奈川中央交通
+8	bus	琉球バス交通;沖縄バス
+8	hiking;bicycle	lcn
+8	light_rail	Karlsruher Verkehrsverbund;Verkehrsverbund Pforzheim-Enzkreis
+8	road	JP:prefectural:nagasaki;JP:prefectural:saga
+8	train	AVV;NRW-Tarif;VRR
+8	train	DB Regio;MDV
+8	train	Heilbronner Hohenloher Haller Nahverkehr;Verkehrsverbund Rhein-Neckar
+8	train	Mitteldeutscher Verkehrsverbund;Verkehrsverbund Mittelthüringen
+8	train	NRW-Tarif;VRM;VRR;VRS
+8	train	NRW-Tarif;VRR;VRS
+8	train	NRW-Tarif;VRS
+8	train	Nordhessischer VerkehrsVerbund;Rhein-Main-Verkehrsverbund
+8	train	Verkehrsverbund Großraum Nürnberg;Regensburger Verkehrsverbund
+7	bicycle;hiking	lcn;lwn
+7	bus	BO:C:Cochabamba;BO:C:Sacaba
+7	bus	EMUTSA;CTA
+7	bus	Mückenhausen;PAN
+7	bus	VRM;VRT
+7	bus	Verkehrsverbund Großraum Nürnberg;Nahverkehr Mainfranken
+7	foot;hiking;mtb	lwn
+7	foot;mtb	lwn
+7	foot;running	
+7	hiking; bicycle	lwn
+7	hiking;bicycle;horse	
+7	hiking;running	
+7	mtb;hiking;horse	
+7	train	Doprava Ústeckého kraje; Pražská integrovaná doprava
+6	bicycle;hiking	lwn
+6	bus	Achterhoek-Rivierenland;Arnhem-Nijmegen-Foodvalley
+6	bus	KSRTC;Private
+6	bus	Magdeburger Regionalverkehrsverbund GmbH;Nahverkehrstarif westliche Altmark
+6	bus	Münchner Verkehrs- und Tarifverbund;Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Dingolfinger Regionalbusnetz
+6	bus	Nordhessischer VerkehrsVerbund;Rhein-Main-Verkehrsverbund
+6	bus	Onde Verte;Vagabond
+6	bus	Ostwind;Verkehrsverbund Vorarlberg
+6	bus	Regio-Verkehrsverbund Freiburg;move
+6	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz;Verkehrsgemeinschaft Rottal-Inn
+6	bus	Regionalbus Ostbayern;Verbundtarif DonauWald;Verkehrsgemeinschaft Osterhofen
+6	bus	Stadtwerke Bad Reichenhall;Salzburger Verkehrsverbund
+6	bus	VRN;VGM
+6	bus	Verkehrs- und Tarifverbund Stuttgart; Verkehrsgesellschaft Bäderkreis Calw
+6	bus	Verkehrsverbund Mittelthüringen;Verkehrsverbund Vogtland
+6	bus	Verkehrsverbund Pforzheim-Enzkreis;Verkehrs- und Tarifverbund Stuttgart
+6	foot;bicycle	lwn
+6	hiking;bicycle	rcn
+6	hiking;horse	lwn;lhn
+6	hiking;mtb	Wascana Trails
+6	hiking;ski	
+6	road	JP:prefectural:fukuoka;JP:prefectural:saga
+6	train	Augsburger Verkehrs- und Tarifverbund;DB Regio;Münchner Verkehrs- und Tarifverbund
+6	train	Bayerische Eisenbahngesellschaft;Deutsche Bahn
+6	train	GVH;VRB
+6	train	Großraum-Verkehr Hannover;NRW-Tarif;WestfalenTarif
+6	train	Hamburger Verkehrsverbund;Verkehrsverbund Bremen/Niedersachsen
+6	train	Karlsruher Verkehrsverbund;Verkehrs-Gemeinschaft Landkreis Freudenstadt
+6	train	Libero;Onde Verte
+6	train	MDV;VRB
+6	train	NRW-Tarif;RMV;WestfalenTarif
+6	train	NRW-Tarif;VRS;VRT
+6	train	Rhein-Main-Verkehrsverbund;Verkehrsgemeinschaft am Bayerischen Untermain
+6	train	VRB;VSN
+6	train	Verkehrsverbund Mittelthüringen;Verkehrsverbund Vogtland
+6	train	Verkehrsverbund Steiermark;Verkehrsverbund Ost-Region
+6	train	東京メトロ;JR
+5	bicycle;hiking	rcn
+5	bus	BO:C:Cochabamba;BO:C:Colcapirhua;BO:C:Quillacollo
+5	bus	Cars Région Haute-Savoie;Unireso
+5	bus	Dingolfinger Regionalbusnetz;PAN;Mückenhausen
+5	bus	Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Landkreis Kelheim
+5	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz
+5	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz;Verbundtarif DonauWald
+5	bus	Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg
+5	bus	VRB;VSN
+5	bus	Verkehrsverbund Bremen/Niedersachsen;Verkehrsgemeinschaft Nordost-Niedersachsen
+5	bus	Verkehrsverbund Großraum Ingolstadt;Stadtlinie Neuburg
+5	bus	京王バス;神奈川中央交通
+5	hiking	lwn;lcn
+5	hiking;biking;horse	
+5	mtb;foot	lwn
+5	subway	東急電鉄;東京メトロ
+5	train	Libero;Mobilis
+4	bicycle;foot	lwn
+4	bicycle;foot;horse	lcn;lwn;lhn
+4	bicycle;foot;motorcycle;horse	
+4	bus	Aachener Verkehrsverbund;Limburg
+4	bus	Alappuzha Buses;KSRTC
+4	bus	Arcobaleno;Bus Alpin
+4	bus	Arnhem-Nijmegen-Foodvalley;Limburg
+4	bus	BO:C:Cochabamba;BO:C:Tiquipaya
+4	bus	Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Hegau-Bodensee
+4	bus	Kreisverkehr Schwäbisch Hall;OstalbMobil
+4	bus	Lancaster Local Bus;Dalesbus
+4	bus	Mobilis;Onde Verte
+4	bus	Ostwind;Verkehrsverbund Hegau-Bodensee
+4	bus	RMV;VAB
+4	bus	Regionalbus Ostbayern;Stadtbusverkehr Deggendorf
+4	bus	Regionalbus Ostbayern;Verbundtarif DonauWald;Arriva Střední Čechy s.r.o.
+4	bus	Sieradz;Zduńska Wola
+4	bus	Thonon Agglomération;Unireso
+4	bus	Verkehrs- und Tarifverbund Stuttgart;Verkehrsgesellschaft Bäderkreis Calw
+4	bus	Verkehrsgemeinschaft Wartburgregion;Nordhessischer VerkehrsVerbund
+4	bus	Verkehrsgemeinschaft des Landkreises Greiz;Mitteldeutscher Verkehrsverbund
+4	bus	Verkehrsverbund Neckar-Alb-Donau;Verkehrs- und Tarifverbund Stuttgart
+4	bus	Verkehrsverbund Oberelbe;Verkehrsverbund Oberlausitz-Niederschlesien
+4	bus	ZTM Gdańsk;ZKM Gdynia
+4	bus	saarVV;VRT
+4	bus	嘉義縣公車;雲林縣公車
+4	bus;microbus	
+4	foot;running;bicycle	lwn
+4	hiking	rwn;rcn
+4	hiking;bicycle	
+4	hiking;bicycle	lwn;lcn
+4	hiking;cycling	lwn;lcn
+4	hiking;mtb	rwn
+4	hiking;mtb;horse	lwn;lcn;lhn
+4	hiking;walking	lwn
+4	light_rail	Heilbronner Hohenloher Haller Nahverkehr;Karlsruher Verkehrsverbund
+4	mtb;hiking	lwn
+4	mtb;hiking;bridle	lwn;lcn
+4	mtb;hiking;horse	ncn;nwn;nhn
+4	road	JP:prefectural:tokyo;JP:prefectural:kanagawa
+4	running;hiking	
+4	train	A-Welle;Passepartout
+4	train	A-Welle;ZVV
+4	train	AVV;NMBS/SNCB;NRW-Tarif;S
+4	train	AVV;NRW-Tarif;VRS
+4	train	Alex;agilis;DB Regio;Münchner Verkehrs- und Tarifverbund;RVV;VGN
+4	train	Bodensee-Oberschwaben Verkehrsverbund;DB Regio;Münchner Verkehrs- und Tarifverbund
+4	train	Frimobil;Mobilis
+4	train	GVH;NRW-Tarif;VRB;WestfalenTarif
+4	train	Mobilis;Unireso
+4	train	NRW-Tarif;VRR;VRS;WestfalenTarif
+4	train	Nordhessischer VerkehrsVerbund;Rhein-Main-Verkehrsverbund;WestfalenTarif
+4	train	Nordhessischer VerkehrsVerbund;Verkehrsverbund Süd-Niedersachsen
+4	train	OstalbMobil;Heidenheimer Tarifverbund;Donau-Iller-Nahverkehrsverbund
+4	train	Ostwind;Verkehrsverbund Hegau-Bodensee
+4	train	RMV;RNN
+4	train	Regio-Verkehrsverbund Freiburg;TER Grand Est
+4	train	Rhein-Main-Verkehrsverbund;Rhein-Nahe Nahverkehrsverbund;Verkehrsverbund Rhein-Neckar
+4	train	Rhein-Main-Verkehrsverbund;Verkehrsverbund Großraum Nürnberg
+4	train	Rhein-Main-Verkehrsverbund;Verkehrsverbund Rhein-Neckar
+4	train	TVSZ;TVZG
+4	train	Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg
+4	train	VRM;RNN;VRN
+4	train	VRM;VRT
+4	train	VRT;CFL
+4	train	Verkehrs- und Tarifverbund Stuttgart;Kreisverkehr Schwäbisch Hall
+4	train	Verkehrs- und Tarifverbund Stuttgart;Kreisverkehr Schwäbisch Hall;Verkehrsverbund Großraum Nürnberg
+4	train	Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Neckar-Alb-Donau
+4	train	Verkehrsverbund Rhein-Neckar;Heilbronner Hohenloher Haller Nahverkehr;Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Neckar-Alb-Donau
+4	train	Verkehrsverbund Rhein-Neckar;Karlsruher Verkehrsverbund
+4	train	Verkehrsverbund Vogtland;Verkehrsverbund Mittelsachsen
+4	train	Verkehrsverbund Vogtland;Verkehrsverbund Mittelsachsen;Verkehrsverbund Großraum Nürnberg
+4	train	saarVV;VRN
+4	train	saarVV;VRT
+4	train	Östgötatrafiken;Kalmar Länstrafik
+4	train	神戸電鉄三田線;神戸電鉄有馬線;神戸電鉄神戸高速線
+3	bicycle;hiking;running	lcn
+3	bus	Chapas;REM;RCM
+3	bus	Mitteldeutscher Verkehrsverbund;marego
+3	bus	Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Altötting
+3	bus	RVV;Landkreislinien Schwandorf
+3	bus	Regio Verkehrsverbund Lörrach;Waldshuter Tarifverbund
+3	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz;Verbundtarif DonauWald;Verkehrsgemeinschaft Osterhofen
+3	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Cham
+3	bus	Spangler;Stadtbus SOB;Verkehrsverbund Großraum Ingolstadt
+3	bus	Utrecht Buiten;Zuid-Holland Noord
+3	bus	VGN;VRN;VVM
+3	bus	VVR;VSB
+3	bus	Verkehrsverbund Mainfranken;Verkehrsverbund Großraum Nürnberg
+3	bus	Verkehrsverbund Neckar-Alb-Donau; Donau-Iller-Nahverkehrsgesellschaft
+3	bus	国際興業バス;関東バス
+3	bus	東急バス;小田急バス
+3	bus	神奈川中央交通;神奈川中央交通西
+3	foot;running	lcn
+3	hiking;bicycle	rwn
+3	hiking;bicycle,horse	
+3	hiking;bicycle;horse	lwn;lcn;lhn
+3	hiking;bicycle;inline_skates	lwn;lcn;local
+3	hiking;horse;bike	
+3	hiking;mtb	lcn
+3	hiking;mtb	lcn;lwn
+3	mtb;foot	
+3	mtb;hiking	lwn;lcn
+3	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge
+3	railway	Deutsche Bahn;Münchner Verkehrs- und Tarifverbund
+3	road	JP:prefectural:saga;JP:prefectural:nagasaki
+3	road	us;mn:olmsted
+3	running;walking	lwn
+3	running;walking;nordic_walking	lwn
+3	snowmobile;atv	
+3	subway	小田急電鉄;東京メトロ
+3	train	Karlsruher Verkehrsverbund;Verkehrsverbund Pforzheim-Enzkreis
+3	train	Passepartout;Libero
+3	train	RMV;RNN;saarVV
+3	train	Verkehrsverbund Pforzheim-Enzkreis;Verkehrs- und Tarifverbund Stuttgart
+3	train	神戸電鉄神戸高速線;神戸電鉄有馬線;神戸電鉄三田線
+3	transhumance	ES:Red de Vías Pecuarias de Extremadura;ES:Red Nacional de Vías Pecuarias
+3	transhumance	Red de Vías Pecuarias de Extremadura;Red Nacional de Vías Pecuarias
+2	61;370	VMS
+2	;;;;Trans Swiss Trail	
+2	;;Uferweg	
+2	bicycle	lcn;lwn
+2	bicycle;canoe	ncn;npn
+2	bicycle;foot	rcn;rhn
+2	bicycle;foot;running	lcn
+2	bicycle;hiking	
+2	bicycle;hiking	rcn;rwn
+2	bicycle;hiking;horse	lcn;lwn;lhn
+2	bicycle;horse	lcn;lhn
+2	bicycle;mtb	lcn
+2	bicycle;walking;horse	lcn;lwn;lhn
+2	bus	Aachener Verkehrsverbund;VRR
+2	bus	Achterhoek-Rivierenland;Arnhem-Nijmegen
+2	bus	Alappuzha Buses;KSRTC Ordinary
+2	bus	Arcobaleno;CH-GR
+2	bus	Arriva Wales;Stagecoach
+2	bus	Augsburger Verkehrs- und Tarifverbund;Verkehrsverbund Mittelschwaben
+2	bus	BO:C:Cochabamba;BO:C:Arbieto;BO:C:Tolata;BO:C:Punata
+2	bus	BO:C:Cochabamba;BO:C:Colcapirhua
+2	bus	BO:C:Cochabamba;BO:C:Colcapirhua;BO:C:Quillacollo;BO:C:Vinto
+2	bus	BO:C:Quillacollo;BO:C:Colcapirhua;BO:C:Cochabamba
+2	bus	Bürgerbus Fehmarn e. V.;NAH.SH
+2	bus	CH-GR;Arcobaleno
+2	bus	CH-UR;Ostwind
+2	bus	Dingolfinger Regionalbusnetz;Verkehrsgemeinschaft Straubinger Land
+2	bus	Donau-Iller-Nahverkehrsverbund;Verkehrs- und Tarifverbund Stuttgart
+2	bus	Forbus;saarVV
+2	bus	HVV;NAH.SH
+2	bus	Heilbronner Hohenloher Haller Nahverkehr;Verkehrs- und Tarifverbund Stuttgart
+2	bus	Ilévia;TECH
+2	bus	Karlsruher Verkehrsverbund;Verkehrsgesellschaft Bäderkreis Calw
+2	bus	Lancaster Local Bus;Arnside Local Bus
+2	bus	Libero;Mobilis
+2	bus	REM;Chapas
+2	bus	Regensburger Verkehrsverbund;Verkehrsgemeinschaft Landkreis Cham;Landkreislinien Schwandorf
+2	bus	Regio Verkehrsverbund Lörrach;Distribus
+2	bus	Regionalbus Augsburg;Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Kelheim
+2	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz;Verkehrsgemeinschaft Landkreis Deggendorf
+2	bus	Regionalbus Ostbayern;Dingolfinger Regionalbusnetz;Verkehrsgemeinschaft Straubinger Land
+2	bus	Rhein-Main-Verkehrsverbund;Nahverkehr Mainfranken
+2	bus	SL;Waxholmsbolaget
+2	bus	StadtBus Freilassing;Salzburger Verkehrsverbund
+2	bus	TVSZ;TVLU
+2	bus	Twente;Achterhoek-Rivierenland
+2	bus	VBN;Schulbus FCSO
+2	bus	VNN;Verkehrsgemeinschaft Heidekreis
+2	bus	VRB; VSN
+2	bus	VRN;saarVV
+2	bus	VVR Brugge;Zeeland
+2	bus	Verkehrsgemeinschaft des Landkreises Greiz;Verkehrsverbund Vogtland
+2	bus	Verkehrsverbund Ems-Jade;VBN
+2	bus	Verkehrsverbund Ems-Jade;Verkehrsverbund Bremen/Niedersachsen
+2	bus	Verkehrsverbund Großraum Ingolstadt;Regionalbus Augsburg
+2	bus	Verkehrsverbund Hegau-Bodensee;Verkehrsverbund Neckar-Alb-Donau
+2	bus	Verkehrsverbund Oberelbe;DÚK
+2	bus	Verkehrsverbund Rhein-Neckar;Verkehrsverbund Mainfranken
+2	bus	Verkehrsverbund Schwarzwald-Baar;Waldshuter Tarifverbund
+2	bus	ZVON;VVO
+2	bus	local; Z Trans
+2	bus	京王バス;都営バス
+2	bus	南投縣公車;雲林縣公車
+2	bus	小湊鉄道バス;日東交通
+2	bus	小田急バス;神奈川中央交通
+2	bus	川崎市バス;東急バス;小田急バス
+2	bus	東急バス;臨港バス
+2	bus	西武バス;国際興業バス
+2	bus	龍運 LWB; 九巴 KMB
+2	ferry	NAH.SH;VRK
+2	foot;hiking;bicycle	
+2	foot;horse;bicycle	lwn;lcn
+2	foot;running;bicycle	
+2	funicular	Libero;Onde Verte
+2	hiking;bicycle	ncn
+2	hiking;bicycle	rwn;rcn
+2	hiking;foot;bicycle	
+2	hiking;horse	lhn
+2	hiking;mtb;riding	lwn
+2	hiking;mtb;road;horse	Geoparque Villuercas – Ibores – Jara
+2	hiking;mtb;ski	lwn
+2	hiking;worship	lwn
+2	light_rail	Heilbronner Hohenloher Haller Nahverkehr;Verkehrsverbund Rhein-Neckar
+2	light_rail	TER Grand Est;Soléa
+2	light_rail	saarVV;TER Grand Est
+2	light_rail	수도권 전철;인천도시철도
+2	microbus;tempo	
+2	mtb;hiking	lcn
+2	railway	Verkehrs- und Tarifverbund Stuttgart;OstalbMobil;Kreisverkehr Schwäbisch Hall; Verkehrsverbund Großraum Nürnberg
+2	road	JP:prefectural:tokyo;JP:prefectural:saitama
+2	road	JP;city:seto
+2	road	MX:MEX;MX:YUC
+2	road	RO;DJ
+2	share_taxi	BO:C:Quillacollo;BO:C:Vinto
+2	subway	京成;都営地下鉄
+2	subway	東京メトロ;東武鉄道
+2	subway	東京メトロ;都営地下鉄
+2	subway	東急電鉄;東京メトロ;東武鉄道
+2	subway	東武スカイツリーライン;東京メトロ
+2	tracks	DB Regio;Münchner Verkehrs- und Tarifverbund
+2	train	ABW;marego;MDV
+2	train	AT;BUSIT
+2	train	AVV;Limburg;NRW-Tarif
+2	train	AVV;NRW-Tarif;VRM;VRS;WestfalenTarif
+2	train	AVV;NRW-Tarif;VRR;VRS;WestfalenTarif
+2	train	Amtrak;CTrail
+2	train	Augsburger Verkehrs- und Tarifverbund;Bayerische Eisenbahngesellschaft
+2	train	Augsburger Verkehrs- und Tarifverbund;Bodensee-Oberschwaben Verkehrsverbund
+2	train	Augsburger Verkehrs- und Tarifverbund;Deutschlandtarif;Münchner Verkehrs- und Tarifverbund;Verkehrsverbund Großraum Nürnberg;Nahverkehr Mainfranken
+2	train	Augsburger Verkehrs- und Tarifverbund;Münchner Verkehrs- und Tarifverbund
+2	train	Augsburger Verkehrs- und Tarifverbund;Verkehrsverbund Großraum Nürnberg
+2	train	Bayerische Eisenbahngesellschaft;DB Regio;Münchner Verkehrs- und Tarifverbund;VGN
+2	train	Bayerische Eisenbahngesellschaft;DB Regio;Münchner Verkehrs- und Tarifverbund;Verkehrsverbund Großraum Nürnberg
+2	train	Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Hegau-Bodensee
+2	train	Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Neckar-Alb-Donau
+2	train	CFL;DB InterCity
+2	train	DB InterCity;EuroCity
+2	train	DB InterCity;SBB InterCity;EuroCity
+2	train	DB Regio;Münchner Verkehrs- und Tarifverbund;Regensburger Verkehrsverbund
+2	train	DB Regio;Münchner Verkehrs- und Tarifverbund;Verkehrsverbund Großraum Nürnberg;Regensburger Verkehsverbund
+2	train	DB Regio;Münchner Verkehrs- und Tarifverbund;Verkehrsverbund Tirol
+2	train	Donau-Iller-Nahverkehrsverbund;Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Hegau-Bodensee;Waldshuter Tarifverbund;Regio Verkehrsverbund Lörrach
+2	train	Doprava Ústeckého kraje; Integrovaný dopravní systém Libereckého kraje
+2	train	Doprava Ústeckého kraje;Verkehrsverbund Oberelbe
+2	train	EuroCity;Intercity
+2	train	Frimobil;Libero
+2	train	Großraum-Verkehr Hannover;VBN
+2	train	HVV;VNN
+2	train	HVV;VSN;GVH
+2	train	Hamburger Verkehrsverbund;Großraum-Verkehr Hannover
+2	train	Hamburger Verkehrsverbund;Verkehrsverbund Warnow
+2	train	IDS JMK;IDSOK
+2	train	IDS JMK;VDV;IDESKA
+2	train	Integrovaný dopravní systém Jihomoravského kraje;IREDO;Pražská integrovaná doprava;Východočeský dopravní integrovaný systém
+2	train	Integrovaný dopravní systém Jihomoravského kraje;Integrovaná doprava Zlínského kraje;Integrovaný dopravní systém Olomouckého kraje
+2	train	Integrovaný dopravní systém Jihomoravského kraje;Integrovaný dopravní systém Olomouckého kraje;Integrovaný dopravní systém Moravskoslezského kraje
+2	train	Integrovaný dopravní systém Jihomoravského kraje;Pražská integrovaná doprava;Veřejná doprava Vysočiny
+2	train	Karlsruher Verkehrsverbund;Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach;Tarifverbund Nordwestschweiz
+2	train	Karlsruher Verkehrsverbund;Tarifverbund Ortenau;Verkehrsverbund Schwarzwald-Baar;Verkehrsverbund Hegau-Bodensee
+2	train	Karlsruher Verkehrsverbund;Verkehrs- und Tarifverbund Stuttgart;OstalbMobil;KreisVerkehr Schwäbisch Hall
+2	train	Karlsruher Verkehrsverbund;Verkehrsverbund Pforzheim-Enzkreis;Verkehrs- und Tarifverbund Stuttgart
+2	train	Karlsruher Verkehrsverbund;Verkehrsverbund Rhein-Neckar;Rhein-Nahe Nahverkehrsverbund
+2	train	Karlsruher Verkehrsverbund;Verkehrsverbund Rhein-Neckar;Rhein-Nahe Nahverkehrsverbund;Verkehrsverbund Rhein-Mosel
+2	train	Libero;CH-VS
+2	train	Libero;Passepartout
+2	train	MDV;VMS
+2	train	Mitteldeutscher Verkehrsverbund;Nordhessischer VerkehrsVerbund
+2	train	Mitteldeutscher Verkehrsverbund;Verkehrsverbund Mittelsachsen;Verkehrsverbund Oberelbe
+2	train	Mobilis;Libero
+2	train	NRW-Tarif;Nordhessischer VerkehrsVerbund;VRR;WestfalenTarif
+2	train	NRW-Tarif;RMV;VRM;VRS;WestfalenTarif
+2	train	NRW-Tarif;RMV;VRM;WestfalenTarif
+2	train	NRW-Tarif;RNN;VRM;VRS
+2	train	NRW-Tarif;VRM;VRS
+2	train	NRW-Tarif;VRM;WestfalenTarif
+2	train	NRW-Tarif;VRS;WestfalenTarif
+2	train	NRW-Tarif;WestfalenTarif;Niedersachsentarif
+2	train	NRW-Tarif;WestfalenTarif;Verkehrsverbund Süd-Niedersachsen;Nordhessischer VerkehrsVerbund
+2	train	Niedersachsentarif;GVH;VBN
+2	train	Niedersachsentarif;HVV;VBN
+2	train	OstalbMobil;Kreisverkehr Schwäbisch Hall
+2	train	Ostwind;TVSZ;TVLU
+2	train	Passepartout;TVSZ
+2	train	Passepartout;TVZG
+2	train	Pražská integrovaná doprava;Veřejná doprava Vysočiny
+2	train	RMV;RNN;VRM
+2	train	RMV;VRN
+2	train	Regio Verkehrsverbund Lörrach;Tarifverbund Nordwestschweiz
+2	train	Regio Verkehrsverbund Lörrach;Waldshuter Tarifverbund
+2	train	Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach
+2	train	Rhein-Nahe Nahverkehrsverbund;Verkehrsverbund Rhein-Neckar
+2	train	Rhein-Nahe-Nahverkehrsverbund;Verkehrsverbund Rhein-Neckar;Karlsruher Verkehrsverbund
+2	train	S;TER Hauts-de-France
+2	train	Saarländischer Verkehrsverbund;Verkehrsverbund Rhein-Neckar
+2	train	Société Nationale des Chemins de fer Luxembourgeois;TER Grand Est
+2	train	TER Grand Est;saarVV
+2	train	TER Grand Est;saarVV;VRT
+2	train	Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach
+2	train	Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach;Tarifverbund Nordwestschweiz
+2	train	Tarifverbund Ortenau;TER Grand Est
+2	train	VR;HSL
+2	train	VR;Nysse
+2	train	VRM;VRT;CFL
+2	train	Verkehrs- und Tarifverbund Stuttgart;OstalbMobil
+2	train	Verkehrs- und Tarifverbund Stuttgart;Verkehrs-Gemeinschaft Landkreis Freudenstadt
+2	train	Verkehrsgemeinschaft am Bayerischen Untermain;Verkehrsverbund Rhein-Neckar
+2	train	Verkehrsgemeinschaft am Bayerischen Untermain;Verkehrsverbund Rhein-Neckar;KreisVerkehr Schwäbisch Hall
+2	train	Verkehrsgesellschaft Bäderkreis Calw;Verkehrs- und Tarifverbund Stuttgart
+2	train	Verkehrsverbund Berlin-Brandenburg;Mitteldeutscher Verkehrsverbund;Verkehrsverbund Oberelbe
+2	train	Verkehrsverbund Großraum Nürnberg;Verkehrsverbund Mittelthüringen
+2	train	Verkehrsverbund Mittelsachsen;Verkehrsverbund Oberelbe
+2	train	Verkehrsverbund Mittelsachsen;Verkehrsverbund Oberelbe;Verkehrsverbund Vogtland
+2	train	Verkehrsverbund Mittelthüringen;Verkehrsverbund Mittelsachsen
+2	train	Verkehrsverbund Mittelthüringen;Verkehrsverbund Vogtland;Verkehrsverbund Großraum Nürnberg
+2	train	Verkehrsverbund Neckar-Alb-Donau;Verkehrsgesellschaft Bäderkreis Calw;Verkehrsverbund Pforzheim-Enzkreis
+2	train	Verkehrsverbund Oberelbe;Mitteldeutscher Verkehrsverbund
+2	train	Verkehrsverbund Oberelbe;Verkehrsverbund Mittelsachsen
+2	train	Verkehrsverbund Ost-Region;Verkehrsverbund Steiermark
+2	train	Verkehrsverbund Rhein-Neckar;KreisVerkehr Schwäbisch Hall
+2	train	marego;MDV
+2	train	saarVV;VRM;VRN;VRT
+2	train	ÖBB railjet;DB InterCityExpress
+2	train	БЧ; ФПК
+2	train	京成;都営地下鉄
+2	train	東京近郊区間;山手線
+2	train	東海道本線;福知山線
+2	train	神戸電鉄神戸高速線;神戸電鉄有馬線
+2	train	福知山線;東海道本線
+2	train	西武鉄道;東京メトロ
+2	tram	A-Welle;ZVV
+2	tram	RVL;TNW
+2	walking;bicycle;horse	lwn;lcn;lhn
+1	1;28	ZTM Warszawa
+1	3;544	
+1	;;;Uferweg	
+1	;;Uferweg;;	
+1	;Uferweg;Uferweg	
+1	Emmental–Entlebuch;Alter Bernerweg	
+1	Uferweg;;	
+1	Uferweg;;;	
+1	Uferweg;Uferweg;	
+1	Via Alpina;Lötschberg Panoramaweg;Lötschberger Nordrampe	
+1	bicycle	rwn;rcn
+1	bicycle; foot; hiking; running	Saanich Centennial Trail
+1	bicycle; foot; running	rcn
+1	bicycle; hiking	lwn
+1	bicycle; mtb	lcn
+1	bicycle; walking	lcn
+1	bicycle; walking	lwn
+1	bicycle;foot	rcn
+1	bicycle;foot	rcn,rwn
+1	bicycle;foot	rcn;rwn
+1	bicycle;foot;	
+1	bicycle;foot;horse	
+1	bicycle;foot;horse	lwn
+1	bicycle;hiking	lcn; lwn
+1	bicycle;hiking	rcn;rhn
+1	bicycle;hiking	rwn
+1	bicycle;hiking;mtb	lcn
+1	bicycle;hiking;mtb	lwn
+1	bicycle;hiking;mtb;running	
+1	bicycle;horse;foot	lwn
+1	bicycle;horse;foot	lwn;lcn
+1	bicycle;inline_skates	lcn;local
+1	bicycle;inline_skates	rcn
+1	bicycle;inline_skates;hiking	lcn
+1	bicycle;mtb	
+1	bicycle;snowmobile	
+1	bicycle;walking	lcn
+1	bicycle;walking	lcn;lwn
+1	bicycle ; inline_skates	lcn
+1	bus	Arriva;Stagecoach
+1	bus	BO:C:Cochabamba;BO:C.Colcapirhua
+1	bus	BO:C:Cochabamba;BO:C:Colcapirhua;BO:C:Quillacollo;BO:C:Vinto;BO:C:Sipe Sipe
+1	bus	Benton Area Transit;Lincoln County Transit
+1	bus	Cherriots;SMART
+1	bus	Dingolfinger Regionalbusnetz;PAN
+1	bus	Föli;Seutu+
+1	bus	Hochrhönbus;Verkehrsgemeinschaft Rhön-Grabfeld
+1	bus	KSRTC;Alappuzha Buses
+1	bus	Kottayam Buses;Pathanamthitta Buses
+1	bus	Länstrafiken Norrbotten;Länstrafiken Västerbotten
+1	bus	Münchner VeerkehrsVerbund;Verkehrsverbund Mittelschwaben
+1	bus	Münchner VerkehersVerbund;Verkehrsverbund Mittelschwaben
+1	bus	Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Landkreis Mühldorf
+1	bus	Münchner Verkehrsverbund;Verkehrsverbund Mittelschwaben
+1	bus	Münchner Verkehrverbund;Verkehrsverbund Mittelschwaben
+1	bus	NAH.SH;Bürgerbus Lensahn
+1	bus	Nomad Car;Astuce
+1	bus	Norte;Sul
+1	bus	OstalbMobil;HTV
+1	bus	Private Bus Owners;KSRTC
+1	bus	Private;KSRTC
+1	bus	RBA;Spangler;Stadtbus SOB;Verkehrsverbund Großraum Ingolstadt
+1	bus	RMV;VRN
+1	bus	Regio-Verkehrsverbund Freiburg;TER Grand Est
+1	bus	Regio-Verkehrsverbund Freiburg;Verkehrsbund Schwarzwald-Baar-Heuberg
+1	bus	Regio-Verkehrsverbund Freiburg;Verkehrsverbund Schwarzwald-Baar
+1	bus	Regionalbus Ostbayern;Tarifgebiet Bayerwald-Ticket/GUTi;Verbundtarif DonauWald
+1	bus	Regionalbus Ostbayern;Verbundtarif DonauWald;Verkehrsgemeinschaft Straubinger Land
+1	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Cham;Landkreislinien Schwandorf
+1	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Cham;Verbundtarif DonauWald
+1	bus	Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Verkehrsgemeinschaft Landkreis Cham
+1	bus	Regionalverkehr Oberbayern;Regionalverkehr Allgäu GmbH
+1	bus	Rhein-Main-Verkehrsverbund;Verkehrsverbund Rhein-Neckar
+1	bus	TER Auvergne-Rhône-Alpes; TER Bourgogne
+1	bus	VGN;VRN;NVM
+1	bus	VLC;Landkreislinien Schwandorf
+1	bus	VVR;TGO
+1	bus	VVR;vgf
+1	bus	Verkehrsgemeinschaft Schweinfurt;Verkehrsverbund Mainfranken;Verkehrsverbund Großraum Nürnberg
+1	bus	Verkehrsgemeinschaft Straubinger Land;Verkehrsgemeinschaft Landkreis Cham
+1	bus	Verkehrsverbund Berlin-Brandenburg;Verkehrsverbund Oberelbe
+1	bus	Verkehrsverbund Mainfranken;Kissingen mobil;Verkehrsgemeinschaft Rhön-Grabfeld
+1	bus	bodo;DING
+1	bus	九巴龍運 KMB & LW;新巴城巴 Citybus & NWFB
+1	bus	北海道中央バス;ジェイ・アール北海道バス
+1	bus	城巴 Citybus;新巴 NWFB
+1	bus	安庆公交;枞阳公交
+1	bus	小田急バス;京王バス
+1	bus	東急バス;京浜急行バス
+1	bus	東急バス;川崎市バス
+1	bus	横浜市営バス;横浜交通開発
+1	bus	神奈川中央交通;京王バス
+1	bus	神奈川中央交通;小田急バス
+1	bus	神奈川中央交通;町田市
+1	fitness_trail;bicycle;hiking	
+1	foot	lwn; lhn
+1	foot	lwn;lcn
+1	foot;bicycle	lcn
+1	foot;bicycle	lwn;lcn
+1	foot;bicycle	ncn
+1	foot;bicycle	rcn
+1	foot;bicycle	rcn;rwn
+1	foot;bicycle	rwn;rcn
+1	foot;bicycle;horse	
+1	foot;bicycle;horse	lcn
+1	foot;bicycle;horse	lcn;lwn
+1	foot;bicycle;horse;running;hiking	lwn;lcn
+1	foot;bicycle;running	lcn;lwn
+1	foot;hiking;mtb	rwn
+1	foot;hiking;running	
+1	foot;horse	lwn; lhn
+1	foot;horse	lwn;lhn
+1	foot;horse;bicycle	
+1	foot;horse;mtb;bicycle	lwn
+1	foot;mtb	lcn;lwn
+1	foot;mtb	lwn;lcn
+1	foot;mtb;bicycle	lwn;rcn
+1	foot;mtb;hiking	lwn
+1	foot;running,bicycle	lwn
+1	foot;running;mtb	lwn
+1	hike;bicycle;mtb	lcn
+1	hiking	lhn;lcn
+1	hiking; MTB	lwn
+1	hiking; mtb	lwn; lcn
+1	hiking; mtb	rwn; rcn
+1	hiking;bicycle	nwn;ncn
+1	hiking;bicycle;foot;running	
+1	hiking;bicycle;foot;running;fitness_trail	lcn
+1	hiking;bicycle;mtb;snowmobile;nordic	nwn;ncn
+1	hiking;bicycle;piste	lwn;lcn
+1	hiking;bicycle;running	lwn
+1	hiking;bike;horse	
+1	hiking;foot	lwn
+1	hiking;horse,biking	
+1	hiking;horse;mtb	lwn;lhn;lcn
+1	hiking;mtb	rwn;rcn
+1	hiking;mtb;	lwn
+1	hiking;mtb;bicycle	lwn
+1	hiking;mtb;horse	
+1	hiking;mtb;ski	
+1	hiking;mtb;skii	lwn
+1	hiking;mtb;wheelchair	Wascana Trails
+1	hiking;nordic_walking;running	lwn
+1	hiking;ohv	lwn
+1	hiking;road	lwn;US:NF:Coconino:MT
+1	hiking;running;mtb	lwn
+1	hiking;ski	lwn
+1	hiking;walking;running	
+1	hiking;worship	
+1	horse; bicycle	rhn; rcn
+1	horse;carriage	
+1	horse;foot	lhn
+1	horse;foot;bicycle	lcn
+1	horse;foot;mtb	lwn;lcn;lhn
+1	horse;hiking	lhn;lwn
+1	horse;hiking;mtb	
+1	horse;mtb	rcn
+1	horse;mtb;hiking	lwn;lcn;lhn
+1	horse;mtb;hiking	ncn;nhn;nwn
+1	mtb	lcn;lwn
+1	mtb;bicycle	lcn
+1	mtb;bicycle	rcn
+1	mtb;foot	Wascana Trails
+1	mtb;foot	lcn;lwn
+1	mtb;foot;piste	lwn
+1	mtb;hiking	rwn;rcn
+1	mtb;hiking;bicycle	
+1	mtb;hiking;bicycle	lcn;lwn
+1	mtb;hiking;foot	lcn;lwn
+1	mtb;hiking;horse	lwn
+1	mtb;hiking;horse	rcn;rhn;rwn
+1	mtb;horse	rcn;rhn
+1	mtb;horse;hiking	rcn;rhn;rwn
+1	narrow_gauge	ch-direct;Ostwind
+1	nordic_walking;hiking;running	lwn
+1	piste;bicycle	SecteurVille
+1	railway	DB Regio;Münchner Verkehrs- und Tarifverbund
+1	railway	Deutsche Bahn;Münchner Verkehrs- und Tarifverbund;Verkehrsverbund Tirol
+1	railway	Main International Railway Lines (AGC);IMPORTANT INTERNATIONAL COMBINED TRANSPORT LINES AND RELATED INSTALLATIONS (AGTC)
+1	railway	PKP;DSDiK
+1	railway	SDTI;SDIY
+1	railway	VRB;GVH
+1	road	AU:NSW:NH;AU:NSW
+1	road	BO:departamental:P;BO:P:South
+1	road	BR;BR
+1	road	CN:JS;Suzhou:Kunshan:urabn:expressway
+1	road	CN:NX:Expressway;CN:GS:Expressway
+1	road	CN:NX:expressway;CN:GS:Expressway
+1	road	CN:NX;expressway
+1	road	CN:TJ:expressway;CN:JJJ:expressway
+1	road	ES:C:provincial:complementaria; ES:C:provincial:local
+1	road	ES:RAEGA:estruturante;ES:RAEGA:local
+1	road	FR:31;M-road
+1	road	IT:BG;IT:CR
+1	road	IT:BZ;IT:TN
+1	road	IT:LC;IT:CO
+1	road	IT:MI;IT:LO;IT:PV;IT:PC
+1	road	IT:MN;IT:CR
+1	road	IT:PV;IT:MI;IT:LO
+1	road	IT:TA;IT:LE
+1	road	JP:city;seto
+1	road	JP:prefectural:kanagawa;JP:prefectural:shizuoka
+1	road	JP:prefectural:nagano;JP:prefectural:yamanashi
+1	road	JP:prefectural:yamanashi;JP:prefectural:kanagawa
+1	road	Kreisstraßen Euskirchen; Kreisstraßen Weilerswist
+1	road	TW:city;TW:county
+1	road	US:AAR;US:OH:Byway
+1	road	US:OH:TRU:Gustavus;US:OH:TRU:Johnston
+1	road	ڕێگاکانی کوردستان;IQ:national
+1	road	北海道道;主要地方道
+1	road;foot	
+1	road;hiking;mtb;horse	Geoparque Villuercas – Ibores – Jara
+1	road;mtb;horse	
+1	running;foot	
+1	running;foot	lcn
+1	running;piste	lwn
+1	share_taxi	BO:C:Cochabamba;BO:C:Sacaba;BO:C:Tiraque;BO:C:Colomi
+1	share_taxi	BO:C:Cochabamba;BO:C:Santiváñez
+1	ski;hiking	lwn
+1	ski;running	
+1	subway	東京メトロ日比谷線;東武スカイツリーライン
+1	train	CFR;CFM;УЗ
+1	train	Donau-Iller-Nahverkehrsverbund;Verkehrsverbund Schwarzwald-Baar-Heuberg
+1	train	ECR;NER
+1	train	Heilbronner Hohenloher Haller Nahverkehr;Karlsruher Verkehrsverbund
+1	train	Heilbronner Hohenloher Haller Nahverkehr;Karlsruher Verkehrsverbund;Tarifverbund Ortenau
+1	train	IDS Olomouckého kraje;IDS Moravskoslezského kraje
+1	train	Integrovaný dopravní systém Olomouckého kraje;Integrovaný dopravní systém Moravskoslezského kraje
+1	train	Karlsruher Verkehrsverbund;Tarifverbund Ortenau;Regio-Verkehrsverbund Freiburg
+1	train	Nomad Train;TER Hauts-de-France
+1	train	RMV;RNN;VRN
+1	train	SBB;DB EuroCityExpress
+1	train	TER Auvergne-Rhône-Alpes; ch-direct
+1	train	Verkehrsverbund Pforzheim-Enzkreis;Verkehrs- und Tarifverbund Stuttgart;Karlsruher Verkehrsverbund
+1	train	Verkehrsverbund Rottweil;Verkehrsverbund Schwarzwald-Baar;Verkehrsverbund Tuttlingen
+1	train	ÖBB;MÁV;УЗ
+1	train	České dráhy;Železničná spoločnosť Slovensko
+1	train	Železničná spoločnosť Slovensko;České dráhy
+1	train	УЗ;CFM;CFR
+1	train	УЗ;MÁV;ÖBB
+1	train	京急空港線;京急本線;京急逗子線
+1	train	京急逗子線;京急本線;京急空港線
+1	train	京都市営地下鉄;近畿日本鉄道
+1	train	南海空港線;南海本線
+1	train	小田急電鉄;東京メトロ
+1	train	神戸電鉄三田線;神戸電鉄公園都市線
+1	train	神戸電鉄公園都市線;神戸電鉄三田線
+1	train	神戸電鉄有馬線;神戸電鉄神戸高速線
+1	train	近畿日本鉄道;京都市営地下鉄
+1	tram	MATA;DART
+1	transhumance	Red Nacional de Vías Pecuarias;Red de Vías Pecuarias de Castilla y León
+1	transhumance	Red de Vías Pecuarias de Castilla y León;Red Nacional de Vías Pecuarias
+1	transhumance	Red de Vías Pecuarias de Extremadura; Red Nacional de Vías Pecuarias
+1	transhumance	Red de Vías Pecuarias de Extremadura;Ren Nacional de Vías Pecuarias
+1	transhumance	Red de vías pecuarias de Extremadura; Red Nacional de vías pecuarias
+1	walking;bicycle	
+1	walking;bicycle	lcn
+1	walking;bicycle	lwn;lcn
+1	walking;cycling	
+1	walking;hiking	lwn
+1	walking;horse;bicycle	lwn;lcn;lrn
+1	walking;inline_skates	lwn

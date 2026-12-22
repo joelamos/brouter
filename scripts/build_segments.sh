@@ -6,7 +6,7 @@
 # With DUMP_CLASSES=<dir with DumpWays.class> it also saves the tags of every way after
 # the relation merge step.
 # usage: build_segments.sh <brouter-all.jar> <profiles2 dir> <extract.osm.pbf> <elevation dir> <output dir>
-set -e
+set -eo pipefail
 [ $# = 5 ] || { echo "expected 5 arguments"; exit 2; }
 JAR=$1 PROFILES=$2 PBF=$3 SRTM=$4 OUT=$5
 JAVA="java -Xmx6144M -Xms6144M -Xmn256M -cp $JAR"

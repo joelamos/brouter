@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Time ordinary routes on upstream and patched segments. Both servers run at once with
 the default options and one thread. Requests alternate, and so does which one goes first.
-Only trips with the same answer from both are timed.
+Only trips with the same answer from both are timed, and every timed answer must be the same
+as the first one.
 
 usage: bench_routes.py <brouter-all.jar> <profiles2> <trails.json> <upstream segments> <patched segments> <out.json> [trips]
 """
@@ -11,6 +12,7 @@ import statistics
 import sys
 
 from common import NAMES, Server, km
+
 
 jar, profiles, trails, upstream, patched, out, *trips = sys.argv[1:]
 roads, rnd, rows = json.load(open(trails))["roads"], random.Random(2), []
@@ -22,13 +24,15 @@ try:
             a, b = rnd.sample(roads, 2)
         for profile in NAMES:
             old, new = (s.route([a, b], profile) for s in servers)
-            if old and old == new:
-                rows.append({"from": a, "to": b, "profile": profile, "length": old["length"]})
+            if "error" not in old and old == new:
+                rows.append({"from": a, "to": b, "profile": profile, "length": old["length"], "body": servers[0].get([a, b], profile)[0]})
     times = [[[], []] for _ in rows]
     for pass_ in range(8):
         for i, r in enumerate(rows):
             for side in ((0, 1), (1, 0))[(pass_ + i) % 2]:
-                ms = servers[side].get([r["from"], r["to"]], r["profile"])[1]
+                body, ms = servers[side].get([r["from"], r["to"]], r["profile"])
+                if body != r["body"]:
+                    sys.exit(f"another answer for {r['from']} {r['to']} {r['profile']}")
                 if pass_ >= 1:  # the first pass warms up the JVMs and the file cache
                     times[i][side].append(ms)
 finally:

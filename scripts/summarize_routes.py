@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Join the results of compare_routes.py, count the changes and explain them.
 usage: summarize_routes.py <joined.json> <routes.json>..."""
+import collections
 import json
 import sys
 
@@ -12,8 +13,10 @@ rows = sorted((r for p in parts for r in p["rows"]), key=lambda r: (r["trip"], r
 json.dump({"names": parts[0]["names"], "rows": rows}, open(out, "w"))
 expected = parts[0]["trips"] * len(NAMES)
 print(len(rows), "of", expected, "route pairs requested")
-print("found by only one of the two:", sum(r["found"][0] != r["found"][1] for r in rows), "| found by neither:", sum(not any(r["found"]) for r in rows))
-done = [r for r in rows if all(r["found"])]
+done = [r for r in rows if r["errors"] == [None, None]]
+print("found by only one of the two:", sum(None in r["errors"] for r in rows) - len(done), "| found by neither:", sum(None not in r["errors"] for r in rows))
+for message, n in collections.Counter(e for r in rows for e in r["errors"] if e).most_common():
+    print("  ", n, "x", message)
 for kind in ("trail", "near trail", "ordinary"):
     for profile in NAMES:
         sel = [r for r in done if r["kind"] == kind and r["profile"] == profile]
@@ -22,7 +25,7 @@ for kind in ("trail", "near trail", "ordinary"):
 delta = [(r, r["patched"]["cost"] - r["upstream"]["cost"]) for r in done if not r["same"]]
 down, tie, up = [r for r, d in delta if d < 0], [r for r, d in delta if d == 0], [r for r, d in delta if d > 0]
 print("changed:", len(delta), "| cheaper:", len(down), "| same cost:", len(tie), "| costlier:", len(up))
-print("cheaper routes that use no member way of a list relation:", sum(not r["patched"]["uses_member"] for r in down))
+print("cheaper routes without a section on a member way of a list relation:", sum(not r["patched"]["uses_member"] for r in down))
 print("same cost, with another line:", sum(not r["same_line"] for r in tie))
 print("costlier with the same line:", sum(r["same_line"] for r in up))
 print("costlier with another start or end point on the road network:", sum(not r["same_ends"] for r in up))

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Everything that is measured for one area. Expects upstream.jar, patched.jar, data/,
+# Measure the builds and the routing time of one area. Expects upstream.jar, patched.jar, data/,
 # classes/, src/ (the upstream checkout) and venv/ in the current folder.
 # usage: run_area.sh <area> <runner number>
 set -eo pipefail
@@ -27,7 +27,7 @@ for pair in $(seq $PAIRS); do
   done
 done
 
-echo "== merge step alone"
+echo "== RelationMerger.init alone, which reads the relation file"
 "$S/bench_merger.sh" upstream.jar patched.jar "$P" "$W/upstream-1/relations.dat" classes > "$R/merger.txt"
 python3 - "$R/merger.txt" <<'P'
 import statistics, sys
@@ -42,17 +42,6 @@ P
 echo "== segments, upstream vs patched"
 python3 "$S/compare_segments.py" "$W/upstream-1/segments" "$W/patched-1/segments" | tee "$R/segments.txt"
 venv/bin/python "$S/trails.py" "$PBF" "$W/trails.json"
-
-if [ "$RUNNER" = 1 ]; then
-  echo "== way tags and segments against separate relations"
-  venv/bin/python "$S/separate_relations.py" "$PBF" "$W/separate.osm.pbf"
-  export DUMP_CLASSES=$PWD/classes
-  build upstream-ways upstream "$PBF"
-  build patched-ways patched "$PBF"
-  build separate-ways upstream "$W/separate.osm.pbf"
-  venv/bin/python "$S/compare_ways.py" "$PBF" "$W"/{upstream,patched,separate}-ways/ways.tsv | tee "$R/ways.txt"
-  python3 "$S/compare_segments.py" "$W/patched-1/segments" "$W/separate-ways/segments" | tee "$R/segments-separate.txt"
-fi
 
 echo "== routing time"
 python3 "$S/bench_routes.py" patched.jar "$P" "$W/trails.json" "$W/upstream-1/segments" "$W/patched-1/segments" "$R/route-times.json" | tee "$R/route-times.txt"
