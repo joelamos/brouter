@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 env:
   UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
-  PATCHED: 65205862de0688c368814a61d1665b8e4af729e8
+  PATCHED: 504ee1919bb31da15a16a211323e28816fab97a0
   DATA: data-261221-v1
 
 jobs:
