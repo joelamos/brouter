@@ -1,0 +1,108 @@
+replaced 3761 relations with 8145
+upstream OsmFastCutter 350.7 s, 3784 MB resident, 3256 MB heap after GC
+upstream PosUnifier 82.9 s, 3821 MB resident, 3315 MB heap after GC
+upstream WayLinker 235.2 s, 4225 MB resident, 3431 MB heap after GC
+upstream segments 11 files, 373051840 bytes
+patched OsmFastCutter 349.2 s, 3779 MB resident, 3236 MB heap after GC
+patched PosUnifier 80.4 s, 3818 MB resident, 3319 MB heap after GC
+patched WayLinker 234.7 s, 4241 MB resident, 3452 MB heap after GC
+patched segments 11 files, 373053260 bytes
+separate OsmFastCutter 355.2 s, 3776 MB resident, 3252 MB heap after GC
+separate PosUnifier 79.6 s, 3813 MB resident, 3311 MB heap after GC
+separate WayLinker 233.1 s, 4230 MB resident, 3436 MB heap after GC
+separate segments 11 files, 373053260 bytes
+== way tags
+16927461 ways, 201843 ordinary route relations, 3761 with a list, 171313 member ways of those
+changed by the patch: 740 | not a member of a list relation: 0 | tags lost: {}
+tags gained:
+  route_hiking_=yes 399 ways
+  route_bicycle_lcn=yes 377 ways
+  route_hiking_lwn=yes 246 ways
+  route_foot_=yes 28 ways
+  route_bicycle_=yes 24 ways
+patched differs from separate relations: 0 ways
+memberships of ways that did not change, by route|network: 688586
+  | 40243 | bus|Regionalbus Ostbayern;Regensburger Verkehrsverbund
+  | 40102 | bus|Regionalbus Augsburg;Verkehrsverbund Großraum Ingolstadt
+  | 31333 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Kelheim
+  | 22902 | bus|NAH.SH;VRK
+  | 20033 | bus|Regionalbus Ostbayern;Verbundtarif DonauWald
+  | 19972 | bus|Regensburger Verkehrsverbund;Landkreislinien Schwandorf
+  | 15111 | bus|Rhein-Main-Verkehrsverbund;Rhein-Nahe Nahverkehrsverbund
+  | 14274 | bus|Verkehrsverbund Rhein-Neckar;Karlsruher Verkehrsverbund
+  | 14161 | bus|Nahverkehr Mainfranken;Verkehrsverbund Großraum Nürnberg
+  | 13505 | bus|Regionalverkehr Oberbayern;Münchner Verkehrs- und Tarifverbund
+  | 13321 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Rottal-Inn
+  | 12121 | train|NRW-Tarif;VRR;WestfalenTarif
+  | 9895 | bus|Regensburger Verkehrsverbund;Verkehrsgemeinschaft Landkreis Cham
+  | 8910 | bus|Regio-Verkehrsverbund Freiburg;Regio Verkehrsverbund Lörrach
+  | 8878 | train|NRW-Tarif;VRR
+  | 8775 | bus|Regio-Verkehrsverbund Freiburg;Waldshuter Tarifverbund
+  | 8245 | bus|Verkehrsgemeinschaft Altötting;Münchner Verkehrs- und Tarifverbund
+  | 8136 | train|DB Regio;Münchner Verkehrs- und Tarifverbund
+  | 7793 | train|TGV InOui;DB InterCityExpress
+  | 7670 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Landkreis Kelheim;Verkehrsverbund Großraum Ingolstadt
+  | 7638 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land
+  | 7538 | bus|Münchner Verkehrs- und Tarifverbund;Dingolfinger Regionalbusnetz
+  | 6779 | bus|Verkehrsgemeinschaft des Landkreises Greiz;Verkehrsverbund Mittelthüringen
+  | 6521 | train|NRW-Tarif;WestfalenTarif
+  | 5688 | bus|Regionalbus Ostbayern;Regensburger Verkehrsverbund;Verkehrsgemeinschaft Landkreis Cham
+  | 5466 | bus|Ostallgäuer Verkehrsgemeinschaft;Mobilitätsgesellschaft für den Nahverkehr im Allgäu
+  | 4971 | bus|saarVV;VRN
+  | 4893 | bus|Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Pforzheim-Enzkreis
+  | 4658 | train|Mitteldeutscher Verkehrsverbund;Verkehrsverbund Mittelsachsen
+  | 4472 | bus|Regionalbus Ostbayern;Regensburger Verkehrsverbund;Verkehrsgemeinschaft Straubinger Land
+  | 4408 | bus|Regionalverkehr Oberbayern;Salzburger Verkehrsverbund
+  | 4182 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Rottal-Inn;Verkehrsgemeinschaft Altötting
+  | 4081 | train|NRW-Tarif;VRM;VRR;VRS
+  | 4074 | bus|Hamburger Verkehrsverbund;Nahverkehrsverbund Schleswig-Holstein
+  | 3851 | bus|Münchner Verkehrs- und Tarifverbund;Regionalverkehr Oberbayern
+  | 3747 | bus|VWG des ÖPNV Sömmerda;Verkehrsverbund Mittelthüringen
+  | 3725 | bus|Münchner VerkehrsVerbund;Verkehrsverbund Mittelschwaben
+  | 3626 | bus|Stadtbus Pfaffenhofen;Verkehrsverbund Großraum Ingolstadt
+  | 3605 | bus|Verkehrsgemeinschaft des Landkreises Greiz;Verkehrsverbund Mittelsachsen
+  | 3558 | bus|RMV;VRM
+  | 3535 | train|RMV;VRM
+  | 3463 | train|DB InterCity;EuroCity;ÖBB
+  | 3269 | train|NRW-Tarif;VRR;VRS;WestfalenTarif
+  | 3240 | bus|Magdeburger Regionalverkehrsverbund GmbH;Nahverkehrstarif westliche Altmark
+  | 2984 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Dingolfinger Regionalbusnetz
+  | 2891 | bus|Regionalbus Ostbayern;Münchner Verkehrs- und Tarifverbund;Verkehrsgemeinschaft Rottal-Inn
+  | 2840 | bus|Karlsruher Verkehrsverbund;Tarifverbund Ortenau
+  | 2785 | train|HVV;NAH.SH
+  | 2765 | bus|Regionalbus Ostbayern;Verkehrsgemeinschaft Straubinger Land;Verbundtarif DonauWald
+  | 2750 | bus|Verkehrsverbund Rhein-Neckar;Rhein-Main-Verkehrsverbund
+  | 2750 | bus|Ostallgäuer Verkehrsgemeinschaft;Verkehrsverbund Mittelschwaben
+  | 2718 | bus|Verkehrs- und Tarifverbund Stuttgart;Verkehrsverbund Neckar-Alb-Donau
+  | 2672 | train|Nordhessischer VerkehrsVerbund;Rhein-Main-Verkehrsverbund
+  | 2672 | train|Mitteldeutscher Verkehrsverbund;Verkehrsverbund Mittelthüringen
+  | 2613 | bus|Bodensee-Oberschwaben Verkehrsverbund;Verkehrsverbund Neckar-Alb-Donau
+  | 2525 | bus|Regio Verkehrsverbund Lörrach;Tarifverbund Nordwestschweiz
+  | 2516 | bus|VRM;VRS
+  | 2498 | bus|VNN;VBN
+  | 2495 | train|Regio-Verkehrsverbund Freiburg;Verkehrsverbund Schwarzwald-Baar
+  | 2427 | train|NRW-Tarif;VRR;VRS
+== segments, upstream vs patched
+E10_N45.rd5 different 68303771 68304448 +677 bytes
+E10_N50.rd5 different 101149806 101150242 +436 bytes
+E10_N55.rd5 identical 43296 43296 +0 bytes
+E15_N50.rd5 identical 67304 67304 +0 bytes
+E15_N55.rd5 identical 29555 29555 +0 bytes
+E20_N55.rd5 identical 34150 34150 +0 bytes
+E20_N60.rd5 identical 9139 9139 +0 bytes
+E25_N60.rd5 identical 4668 4668 +0 bytes
+E5_N45.rd5 different 77843127 77843161 +34 bytes
+E5_N50.rd5 different 125545582 125545855 +273 bytes
+E5_N55.rd5 identical 21442 21442 +0 bytes
+== segments, patched vs upstream with separate relations
+E10_N45.rd5 identical 68304448 68304448 +0 bytes
+E10_N50.rd5 identical 101150242 101150242 +0 bytes
+E10_N55.rd5 identical 43296 43296 +0 bytes
+E15_N50.rd5 identical 67304 67304 +0 bytes
+E15_N55.rd5 identical 29555 29555 +0 bytes
+E20_N55.rd5 identical 34150 34150 +0 bytes
+E20_N60.rd5 identical 9139 9139 +0 bytes
+E25_N60.rd5 identical 4668 4668 +0 bytes
+E5_N45.rd5 identical 77843161 77843161 +0 bytes
+E5_N50.rd5 identical 125545855 125545855 +0 bytes
+E5_N55.rd5 identical 21442 21442 +0 bytes

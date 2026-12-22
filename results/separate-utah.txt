@@ -1,0 +1,38 @@
+replaced 59 relations with 126
+upstream OsmFastCutter 13.0 s, 777 MB resident, 461 MB heap after GC
+upstream PosUnifier 16.2 s, 2815 MB resident, 634 MB heap after GC
+upstream WayLinker 10.1 s, 1033 MB resident, 677 MB heap after GC
+upstream segments 4 files, 27862810 bytes
+patched OsmFastCutter 13.3 s, 776 MB resident, 461 MB heap after GC
+patched PosUnifier 15.7 s, 2814 MB resident, 634 MB heap after GC
+patched WayLinker 10.0 s, 1015 MB resident, 661 MB heap after GC
+patched segments 4 files, 27866966 bytes
+separate OsmFastCutter 13.3 s, 777 MB resident, 457 MB heap after GC
+separate PosUnifier 15.6 s, 2814 MB resident, 634 MB heap after GC
+separate WayLinker 10.0 s, 1021 MB resident, 668 MB heap after GC
+separate segments 4 files, 27866966 bytes
+== way tags
+737080 ways, 1511 ordinary route relations, 59 with a list, 1382 member ways of those
+changed by the patch: 1382 | not a member of a list relation: 0 | tags lost: {}
+tags gained:
+  route_foot_=yes 1200 ways
+  route_bicycle_=yes 1000 ways
+  route_foot_rwn=yes 561 ways
+  route_bicycle_rcn=yes 555 ways
+  route_mtb_=yes 45 ways
+  route_bicycle_lcn=yes 34 ways
+  route_foot_lwn=yes 26 ways
+  route_hiking_lwn=yes 21 ways
+  route_hiking_=yes 5 ways
+patched differs from separate relations: 0 ways
+memberships of ways that did not change, by route|network: 0
+== segments, upstream vs patched
+W110_N35.rd5 identical 2622798 2622798 +0 bytes
+W110_N40.rd5 different 860164 860179 +15 bytes
+W115_N35.rd5 different 8710962 8711049 +87 bytes
+W115_N40.rd5 different 15668886 15672940 +4054 bytes
+== segments, patched vs upstream with separate relations
+W110_N35.rd5 identical 2622798 2622798 +0 bytes
+W110_N40.rd5 identical 860179 860179 +0 bytes
+W115_N35.rd5 identical 8711049 8711049 +0 bytes
+W115_N40.rd5 identical 15672940 15672940 +0 bytes

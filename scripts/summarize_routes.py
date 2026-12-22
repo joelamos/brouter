@@ -25,7 +25,10 @@ for kind in ("trail", "near trail", "ordinary"):
 delta = [(r, r["patched"]["cost"] - r["upstream"]["cost"]) for r in done if not r["same"]]
 down, tie, up = [r for r, d in delta if d < 0], [r for r, d in delta if d == 0], [r for r, d in delta if d > 0]
 print("changed:", len(delta), "| cheaper:", len(down), "| same cost:", len(tie), "| costlier:", len(up))
-print("cheaper routes without a section on a member way of a list relation:", sum(not r["patched"]["uses_member"] for r in down))
+# On the same line, only new route tags can make a difference. On another line, look at the geometry.
+for r in down:
+    if not r["same_line"] and not r["patched"]["uses_member"]:
+        print("cheaper on another line without a section on a member way: trip", r["trip"], r["profile"], r["upstream"]["cost"], "->", r["patched"]["cost"])
 print("same cost, with another line:", sum(not r["same_line"] for r in tie))
 print("costlier with the same line:", sum(r["same_line"] for r in up))
 print("costlier with another start or end point on the road network:", sum(not r["same_ends"] for r in up))

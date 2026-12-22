@@ -1,0 +1,12 @@
+trip 277: cost 59244 -> 59179, without elevation costs 26515 -> 26393
+  upstream with -111.724221,40.370785 blocked: cost 59179, the patched line
+  upstream with -111.726761,40.37541 blocked: cost 59179, the patched line
+  upstream with -111.73044,40.377715 blocked: cost 59179, the patched line
+  upstream with -111.732262,40.379647 blocked: cost 59179, the patched line
+  upstream with -111.733876,40.379346 blocked: cost 59179, the patched line
+trip 491: cost 199689 -> 199584, without elevation costs 120673 -> 120042
+  upstream with -111.92876,40.389674 blocked: cost 199969, another line
+  upstream with -111.928762,40.38863 blocked: cost 199584, the patched line
+  upstream with -111.9288,40.388557 blocked: cost 199584, the patched line
+  upstream with -111.928851,40.388532 blocked: cost 199584, the patched line
+  upstream with -111.928911,40.388526 blocked: cost 199584, the patched line

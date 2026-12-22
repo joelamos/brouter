@@ -1,0 +1,5 @@
+805 combinations, 5937 relations with a list in route or network
+tags with upstream: 0 | with the patch: 1050 | as separate relations: 1051
+patch differs from separate relations: 1
+   1 bicycle ; inline_skates lcn | patch [] | separate ['route_bicycle_lcn=yes']
+list has a network, but one of its routes counts as having none: 319

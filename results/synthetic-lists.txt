@@ -1,0 +1,4 @@
+20605 combinations, 20605 relations with a list in route or network
+tags with upstream: 0 | with the patch: 7275 | as separate relations: 7275
+patch differs from separate relations: 0
+list has a network, but one of its routes counts as having none: 2508

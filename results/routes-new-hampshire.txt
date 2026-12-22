@@ -1,0 +1,13 @@
+624 of 624 route pairs requested
+found by only one of the two: 0 | found by neither: 0
+trail      trekking           28 routes:    21 identical,    4 same line with other cost or tags,    3 other line
+trail      hiking-mountain    28 routes:     0 identical,   26 same line with other cost or tags,    2 other line
+near trail trekking           84 routes:    74 identical,    3 same line with other cost or tags,    7 other line
+near trail hiking-mountain    84 routes:    21 identical,   50 same line with other cost or tags,   13 other line
+ordinary   trekking          200 routes:   197 identical,    0 same line with other cost or tags,    3 other line
+ordinary   hiking-mountain   200 routes:   180 identical,    5 same line with other cost or tags,   15 other line
+changed: 131 | cheaper: 129 | same cost: 2 | costlier: 0
+same cost, with another line: 2
+costlier with the same line: 0
+costlier with another start or end point on the road network: 0
+costlier with the same start and end point: 0 | also costlier with elevation costs switched off: 0

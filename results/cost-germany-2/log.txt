@@ -1,0 +1,48 @@
+== timed builds, alternating the order
+upstream-1 OsmFastCutter 351.3 s, 3779 MB resident, 3268 MB heap after GC
+upstream-1 PosUnifier 82.1 s, 3815 MB resident, 3311 MB heap after GC
+upstream-1 WayLinker 238.8 s, 4258 MB resident, 3465 MB heap after GC
+upstream-1 segments 11 files, 373051840 bytes
+patched-1 OsmFastCutter 352.4 s, 3771 MB resident, 3228 MB heap after GC
+patched-1 PosUnifier 82.1 s, 3819 MB resident, 3313 MB heap after GC
+patched-1 WayLinker 239.8 s, 4242 MB resident, 3443 MB heap after GC
+patched-1 segments 11 files, 373053260 bytes
+patched-2 OsmFastCutter 343.3 s, 3773 MB resident, 3230 MB heap after GC
+patched-2 PosUnifier 82.7 s, 3818 MB resident, 3311 MB heap after GC
+patched-2 WayLinker 240.3 s, 4234 MB resident, 3379 MB heap after GC
+patched-2 segments 11 files, 373053260 bytes
+patched-2 vs first build: 11 files identical
+upstream-2 OsmFastCutter 352.4 s, 3775 MB resident, 3243 MB heap after GC
+upstream-2 PosUnifier 82.2 s, 3817 MB resident, 3311 MB heap after GC
+upstream-2 WayLinker 240.7 s, 3723 MB resident, 3013 MB heap after GC
+upstream-2 segments 11 files, 373051840 bytes
+upstream-2 vs first build: 11 files identical
+upstream-3 OsmFastCutter 359.8 s, 3846 MB resident, 3370 MB heap after GC
+upstream-3 PosUnifier 82.2 s, 3823 MB resident, 3317 MB heap after GC
+upstream-3 WayLinker 240.8 s, 4228 MB resident, 3446 MB heap after GC
+upstream-3 segments 11 files, 373051840 bytes
+upstream-3 vs first build: 11 files identical
+patched-3 OsmFastCutter 345.8 s, 3767 MB resident, 3222 MB heap after GC
+patched-3 PosUnifier 82.3 s, 3813 MB resident, 3311 MB heap after GC
+patched-3 WayLinker 240.5 s, 4239 MB resident, 3248 MB heap after GC
+patched-3 segments 11 files, 373053260 bytes
+patched-3 vs first build: 11 files identical
+== RelationMerger.init alone, which reads the relation file
+upstream 90 runs, median 6524.0 ms, 5-95% 6353.4-6863.0
+patched 90 runs, median 6786.3 ms, 5-95% 6661.2-7076.2
+== segments, upstream vs patched
+E10_N45.rd5 different 68303771 68304448 +677 bytes
+E10_N50.rd5 different 101149806 101150242 +436 bytes
+E10_N55.rd5 identical 43296 43296 +0 bytes
+E15_N50.rd5 identical 67304 67304 +0 bytes
+E15_N55.rd5 identical 29555 29555 +0 bytes
+E20_N55.rd5 identical 34150 34150 +0 bytes
+E20_N60.rd5 identical 9139 9139 +0 bytes
+E25_N60.rd5 identical 4668 4668 +0 bytes
+E5_N45.rd5 different 77843127 77843161 +34 bytes
+E5_N50.rd5 different 125545582 125545855 +273 bytes
+E5_N55.rd5 identical 21442 21442 +0 bytes
+26 relations with lists, 908 member ways with a highway tag, 3746571 roads
+== routing time
+trekking        150 routes x 7: median 525.4 -> 529.3 ms, total 102615 -> 102799 ms, per-route ratio median 1.001, 5-95% 0.985-1.020
+hiking-mountain 149 routes x 7: median 389.5 -> 390.3 ms, total 69483 -> 70077 ms, per-route ratio median 1.008, 5-95% 0.995-1.027

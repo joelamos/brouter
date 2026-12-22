@@ -1,0 +1,5 @@
+round 1: upstream again +2.6%, patched +0.9% against the first upstream server
+round 2: upstream again -0.7%, patched -0.1% against the first upstream server
+round 3: upstream again -0.1%, patched +0.6% against the first upstream server
+round 4: upstream again -0.1%, patched +0.5% against the first upstream server
+round 5: upstream again -0.6%, patched -0.4% against the first upstream server

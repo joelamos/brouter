@@ -1,0 +1,12 @@
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15941        1429        7615          48        7201       14512
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   44G  101G  31% /
+Model name:                              Neoverse-V3
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+b0bf87661b1c1f3014c45fb23c2d0655277f28cc507a91ffa7a6077005630aa5  patched.jar
+b8c3689aa3462c72221cb5f4235d84087b6097b7703f0c736add5426b271db34  upstream.jar

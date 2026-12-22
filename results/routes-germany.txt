@@ -1,0 +1,15 @@
+3168 of 3168 route pairs requested
+found by only one of the two: 0 | found by neither: 4
+   4 x target island detected for section 0
+   4 x no track found at pass=0
+trail      trekking           21 routes:    14 identical,    4 same line with other cost or tags,    3 other line
+trail      hiking-mountain    21 routes:     3 identical,   10 same line with other cost or tags,    8 other line
+near trail trekking           62 routes:    46 identical,    4 same line with other cost or tags,   12 other line
+near trail hiking-mountain    62 routes:    25 identical,   25 same line with other cost or tags,   12 other line
+ordinary   trekking         1499 routes:  1498 identical,    1 same line with other cost or tags,    0 other line
+ordinary   hiking-mountain  1499 routes:  1495 identical,    3 same line with other cost or tags,    1 other line
+changed: 83 | cheaper: 68 | same cost: 15 | costlier: 0
+same cost, with another line: 0
+costlier with the same line: 0
+costlier with another start or end point on the road network: 0
+costlier with the same start and end point: 0 | also costlier with elevation costs switched off: 0

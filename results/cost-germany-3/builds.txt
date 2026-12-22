@@ -1,0 +1,24 @@
+patched-1 OsmFastCutter 339.7 s, 3766 MB resident, 3252 MB heap after GC
+patched-1 PosUnifier 81.7 s, 3823 MB resident, 3317 MB heap after GC
+patched-1 WayLinker 235.5 s, 4238 MB resident, 3461 MB heap after GC
+patched-1 segments 11 files, 373053260 bytes
+upstream-1 OsmFastCutter 340.1 s, 3770 MB resident, 3283 MB heap after GC
+upstream-1 PosUnifier 80.8 s, 3819 MB resident, 3315 MB heap after GC
+upstream-1 WayLinker 233.8 s, 4242 MB resident, 3365 MB heap after GC
+upstream-1 segments 11 files, 373051840 bytes
+upstream-2 OsmFastCutter 345.9 s, 3777 MB resident, 3236 MB heap after GC
+upstream-2 PosUnifier 81.2 s, 3816 MB resident, 3311 MB heap after GC
+upstream-2 WayLinker 234.1 s, 3690 MB resident, 2835 MB heap after GC
+upstream-2 segments 11 files, 373051840 bytes
+patched-2 OsmFastCutter 348.9 s, 3781 MB resident, 3277 MB heap after GC
+patched-2 PosUnifier 81.5 s, 3817 MB resident, 3315 MB heap after GC
+patched-2 WayLinker 231.8 s, 4189 MB resident, 3457 MB heap after GC
+patched-2 segments 11 files, 373053260 bytes
+patched-3 OsmFastCutter 339.3 s, 3772 MB resident, 3245 MB heap after GC
+patched-3 PosUnifier 79.2 s, 3819 MB resident, 3319 MB heap after GC
+patched-3 WayLinker 232.6 s, 4221 MB resident, 3431 MB heap after GC
+patched-3 segments 11 files, 373053260 bytes
+upstream-3 OsmFastCutter 350.2 s, 3772 MB resident, 3270 MB heap after GC
+upstream-3 PosUnifier 79.8 s, 3818 MB resident, 3319 MB heap after GC
+upstream-3 WayLinker 230.9 s, 4872 MB resident, 4303 MB heap after GC
+upstream-3 segments 11 files, 373051840 bytes
