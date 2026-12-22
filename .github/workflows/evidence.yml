@@ -1,8 +1,9 @@
 name: Evidence for multi-value routes
+# Starts when .github/run/evidence changes.
 on:
   push:
     branches: [multi-value-routes-evidence]
-    paths: [.github/workflows/evidence.yml, "scripts/**"]
+    paths: [.github/run/evidence]
 permissions: {}
 defaults:
   run:
@@ -82,7 +83,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: PATH=$JAVA_HOME_17_ARM64/bin:$PATH ev/scripts/fetch_data.sh upstream.jar data
 
-  # New Hampshire and Utah: example trails, equivalence with separate relations, routes.
+  # New Hampshire and Utah: builds, comparison with separate relations, routing time.
   states:
     needs: data
     runs-on: ubuntu-24.04-arm
@@ -116,7 +117,7 @@ jobs:
         if: always()
         with: { name: "results-${{ matrix.area }}-${{ matrix.runner || 1 }}", path: results }
 
-  # All of Germany, on three runners. The first one also does the comparisons.
+  # All of Germany, on three runners. The first one also compares with separate relations.
   germany:
     needs: data
     runs-on: ubuntu-24.04-arm

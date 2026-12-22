@@ -1,0 +1,124 @@
+name: Route comparison for multi-value routes
+# Starts when .github/run/routes changes.
+on:
+  push:
+    branches: [multi-value-routes-evidence]
+    paths: [.github/run/routes]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: routes
+  cancel-in-progress: true
+env:
+  UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
+  PATCHED: 504ee1919bb31da15a16a211323e28816fab97a0
+
+jobs:
+  jars:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Build both jars
+        run: |
+          export JAVA_HOME=$JAVA_HOME_17_ARM64
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && mkdir jars
+          for side in upstream patched; do
+            c=$UPSTREAM; [ $side = patched ] && c=$PATCHED
+            git -C src checkout -q $c
+            (cd src && ./gradlew --no-daemon -q :brouter-server:clean :brouter-map-creator:clean :brouter-server:fatJar)
+            cp src/brouter-server/build/libs/brouter-*-all.jar jars/$side.jar
+          done
+          sha256sum jars/*
+      - uses: actions/upload-artifact@v4
+        with: { name: jars, path: jars }
+
+  segments:
+    needs: jars
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [new-hampshire, utah, germany]
+    env:
+      AREA: ${{ matrix.area }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        with: { name: jars }
+      - uses: actions/cache/restore@v4
+        with: { path: data, key: data-261221-v1, fail-on-cache-miss: true }
+      - name: Build segments with both versions
+        run: |
+          PATH=$JAVA_HOME_17_ARM64/bin:$PATH
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && git -C src checkout -q $UPSTREAM
+          python3 -m venv venv && venv/bin/pip -q install osmium==4.4.0
+          command -v /usr/bin/time || sudo apt-get install -y time
+          mkdir -p out
+          for side in upstream patched; do
+            ev/scripts/build_segments.sh "$PWD/$side.jar" "$PWD/src/misc/profiles2" "$PWD/data/$AREA-261221.osm.pbf" "$PWD/data/srtm1_bef" "$PWD/work/$side"
+            mv work/$side/segments out/$side
+          done
+          python3 ev/scripts/compare_segments.py out/upstream out/patched
+          venv/bin/python ev/scripts/trails.py data/$AREA-261221.osm.pbf out/trails.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "segments-${{ matrix.area }}", path: out, compression-level: 0, retention-days: 14 }
+
+  routes:
+    needs: segments
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { area: new-hampshire, part: 0, parts: 1, ordinary: 200 }
+          - { area: utah, part: 0, parts: 1, ordinary: 200 }
+          - { area: germany, part: 0, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 1, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 2, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 3, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 4, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 5, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 6, parts: 8, ordinary: 1500 }
+          - { area: germany, part: 7, parts: 8, ordinary: 1500 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        with: { name: jars }
+      - uses: actions/download-artifact@v4
+        with: { name: "segments-${{ matrix.area }}", path: segments }
+      - name: Request the routes, four trips at a time
+        run: |
+          PATH=$JAVA_HOME_17_ARM64/bin:$PATH
+          git clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" src && git -C src checkout -q $UPSTREAM
+          mkdir out; pids=()
+          for i in 0 1 2 3; do
+            shard=$((${{ matrix.part }} * 4 + i))
+            python3 ev/scripts/compare_routes.py patched.jar src/misc/profiles2 segments/trails.json segments/upstream segments/patched out/$shard.json ${{ matrix.ordinary }} $shard $((${{ matrix.parts }} * 4)) & pids+=($!)
+          done
+          for p in "${pids[@]}"; do wait $p; done
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.area }}-${{ matrix.part }}", path: out }
+
+  summary:
+    needs: routes
+    if: always()
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [new-hampshire, utah, germany]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ev }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-${{ matrix.area }}-*", merge-multiple: true, path: parts }
+      - run: |
+          set -o pipefail; mkdir out
+          python3 ev/scripts/summarize_routes.py out/routes.json parts/*.json | tee out/routes.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "routes-${{ matrix.area }}", path: out }

@@ -1,5 +1,6 @@
 """Start a BRouter server for each segment folder and send requests to it."""
 import json
+import math
 import os
 import subprocess
 import time
@@ -9,6 +10,12 @@ import urllib.request
 JAVA = os.path.join(os.environ["JAVA_HOME"], "bin", "java") if os.environ.get("JAVA_HOME") else "java"
 # JVM options from misc/scripts/standalone/server.sh
 OPTS = "-Xmx128M -Xms128M -Xmn8M -DmaxRunningTime=300 -DuseRFCMimeType=false -DusePOSTRequests=false".split()
+
+# The profiles that are compared, with the route tags each of them reads
+NAMES = {
+    "trekking": [f"route_bicycle_{n}" for n in ("icn", "ncn", "rcn", "lcn")],
+    "hiking-mountain": [f"route_hiking_{n}" for n in ("iwn", "nwn", "rwn", "lwn", "")] + [f"route_foot_{n}" for n in ("nwn", "rwn", "lwn", "")],
+}
 
 
 class Server:
@@ -61,3 +68,7 @@ class Server:
 def on_route(route, *names):
     """Metres of a route on ways that have one of the given route tags."""
     return sum(d for d, tags in route["ways"] if any(f"{n}=yes" in tags.split() for n in names))
+
+
+def km(a, b):
+    return math.hypot((a[0] - b[0]) * math.cos(math.radians(a[1])), a[1] - b[1]) * 111.2

@@ -6,8 +6,7 @@ set -eo pipefail
 AREA=$1 RUNNER=$2
 S=$PWD/ev/scripts P=$PWD/src/misc/profiles2 W=$PWD/work R=$PWD/results
 PBF=$PWD/data/$AREA-261221.osm.pbf
-PAIRS=3; ORDINARY=200
-[ $AREA = germany ] && ORDINARY=1500
+PAIRS=3
 mkdir -p "$W"
 exec > >(tee "$R/log.txt") 2>&1
 
@@ -53,15 +52,9 @@ if [ "$RUNNER" = 1 ]; then
   build separate-ways upstream "$W/separate.osm.pbf"
   venv/bin/python "$S/compare_ways.py" "$PBF" "$W"/{upstream,patched,separate}-ways/ways.tsv | tee "$R/ways.txt"
   python3 "$S/compare_segments.py" "$W/patched-1/segments" "$W/separate-ways/segments" | tee "$R/segments-separate.txt"
-
-  echo "== routes"
-  python3 "$S/compare_routes.py" patched.jar "$P" "$W/trails.json" "$W/upstream-1/segments" "$W/patched-1/segments" "$R/routes.json" $ORDINARY | tee "$R/routes.txt"
-else
-  python3 "$S/compare_routes.py" patched.jar "$P" "$W/trails.json" "$W/upstream-1/segments" "$W/patched-1/segments" "$W/routes.json" 400 | tee "$R/routes.txt"
-  cp "$W/routes.json" "$R/"
 fi
 
 echo "== routing time"
-python3 "$S/bench_routes.py" patched.jar "$P" "$R/routes.json" "$W/upstream-1/segments" "$W/patched-1/segments" "$R/route-times.json" | tee "$R/route-times.txt"
+python3 "$S/bench_routes.py" patched.jar "$P" "$W/trails.json" "$W/upstream-1/segments" "$W/patched-1/segments" "$R/route-times.json" | tee "$R/route-times.txt"
 cp "$W/trails.json" "$R/"
 mkdir -p "$R/logs"; for d in upstream-1 patched-1; do mkdir "$R/logs/$d"; cp "$W/$d"/*.{log,gc,time} "$R/logs/$d/"; done

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draw the upstream and patched route of one trail trip over the roads of the extract.
+"""Draw one trail trip that takes another line with the patch, over the roads of the extract.
+The trip number counts only such trips of that relation and profile.
 usage: make_map.py <extract.osm.pbf> <trails.json> <routes.json> <relation id> <trip number> <profile> <out.png>"""
 import json
 import math
@@ -12,7 +13,7 @@ import osmium
 
 pbf, trails, routes, rid, number, profile, out = sys.argv[1:]
 trails = json.load(open(trails))
-row = [r for r in json.load(open(routes))["rows"] if r["relation"] == rid and r["kind"] == "trail" and r["profile"] == profile and "coordinates" in r.get("upstream", {})][int(number)]
+row = [r for r in json.load(open(routes))["rows"] if r["relation"] == rid and r["kind"] == "trail" and r["profile"] == profile and r.get("same_line") is False][int(number)]
 points = row["upstream"]["coordinates"] + row["patched"]["coordinates"]
 lon, lat = zip(*points)
 pad = 0.12 * max(max(lon) - min(lon), max(lat) - min(lat))
@@ -38,7 +39,7 @@ for w in osmium.FileProcessor(pbf, osmium.osm.WAY):
 ratio = 1 / math.cos(math.radians((box[1] + box[3]) / 2))
 width = 9
 height = width * (box[3] - box[1]) * ratio / (box[2] - box[0])
-fig, axes = plt.subplots(2, 1, figsize=(width, 2 * height + 0.9), dpi=130)
+fig, axes = plt.subplots(2, 1, figsize=(width, 2 * height + 0.6), dpi=130)
 trail = [trails["ways"][str(w)] for w in trails["relations"][rid]["ways"]]
 for ax, side, title, colour in ((axes[0], "upstream", "Upstream", "#c2410c"), (axes[1], "patched", "This change", "#1d4ed8")):
     ax.set_facecolor("#fafaf7")
@@ -53,7 +54,7 @@ for ax, side, title, colour in ((axes[0], "upstream", "Upstream", "#c2410c"), (a
     for name, line in labels.items():
         px, py = line[len(line) // 2]
         if len(line) > 12 and box[0] < px < box[2] and box[1] < py < box[3]:
-            ax.text(px, py, name, fontsize=7, color="#5b574e", zorder=2)
+            ax.text(px, py, name, fontsize=7, color="#5b574e", zorder=2, clip_on=True)
     ax.set_xlim(box[0], box[2]), ax.set_ylim(box[1], box[3]), ax.set_aspect(ratio)
     ax.set_xticks([]), ax.set_yticks([])
     ax.set_title(f"{title}: {r['length'] / 1000:.1f} km, cost {r['cost']:,}, {r['on_route'] / 1000:.1f} km on a signed route", loc="left", fontsize=11)
