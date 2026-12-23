@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 env:
   UPSTREAM: ddceb13809a78ed8e0305f6ccf7b9dfa9bef2b68
-  PATCHED: 7bd35a257c5c20c34ef1cf59b2e459bd17e83ad5
+  PATCHED: 895bbf229534bc6e9c765b55fe1942326c2c63da
 
 jobs:
   jars:

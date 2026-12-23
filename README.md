@@ -1,6 +1,6 @@
 # Semicolon lists in route relations: evidence
 
-Scripts, workflows and results for the branch [`multi-value-routes`](https://github.com/joelamos/brouter/tree/multi-value-routes). They compare upstream BRouter at `ddceb13` with commit [`7bd35a2`](https://github.com/joelamos/brouter/commit/7bd35a257c5c20c34ef1cf59b2e459bd17e83ad5) on top of it.
+Scripts, workflows and results for the branch [`multi-value-routes`](https://github.com/joelamos/brouter/tree/multi-value-routes). They compare upstream BRouter at `ddceb13` with commit [`895bbf2`](https://github.com/joelamos/brouter/commit/895bbf229534bc6e9c765b55fe1942326c2c63da) on top of it. The runs used `7bd35a2`, which has the same code and a different commit message.
 
 - [What the change does to one route](#one-route)
 - [Map data](#map-data): what changes in the segments, and how that compares with separate relations
